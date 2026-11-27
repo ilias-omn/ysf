@@ -1,0 +1,8 @@
+# Netlify (preview / pre-production). Production hosting per the brief is Hostinger (see README).
+# Pre-production build: noindex everywhere + robots Disallow, as required by the cahier des charges §11.
+[build]
+  command = "npm ci && npm run build:preprod"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

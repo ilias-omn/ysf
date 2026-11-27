@@ -1,0 +1,396 @@
+{
+  "contact": {
+    "error_generic": "L’envoi a échoué. Réessayez dans un instant ou écrivez directement à l’adresse ci-dessous.",
+    "optional": "facultatif",
+    "privacy_title": "Vos données",
+    "needs_partnership": [
+      "Distribution",
+      "Partenariat",
+      "Co-développement",
+      "Autre"
+    ],
+    "company_business": "Entreprise",
+    "company_partnership": "Entreprise ou projet",
+    "needs_business": [
+      "Ads",
+      "SEO",
+      "Web",
+      "CRM",
+      "Stratégie",
+      "Audit",
+      "UX",
+      "Autre"
+    ],
+    "another": "Envoyer une autre demande",
+    "mode_partnership_text": "Distribution, partenariat, co-développement.",
+    "privacy_text": "Les informations transmises sont traitées par Youssef El Ouardi, responsable du traitement, uniquement pour répondre à votre demande. Une demande Business peut être orientée vers ABEXEN, la société que j’ai fondée, lorsqu’elle est la mieux placée pour la traiter ; cette orientation vous sera indiquée avant tout échange avec son équipe. Aucune donnée n’est vendue ni transmise à des fins publicitaires. Vous disposez de droits d’accès, de rectification et d’opposition (loi 09-08).",
+    "error_email": "Adresse email invalide.",
+    "budget": "Budget indicatif",
+    "marketing": "J’accepte de recevoir occasionnellement des publications et actualités par email (facultatif, révocable à tout moment).",
+    "sector": "Secteur",
+    "message": "Message",
+    "need_other": "Précisez le besoin",
+    "mode_partnership": "Partenariat / Ventures",
+    "mode_legend": "Type de demande",
+    "direct": "Vous préférez l’email ?",
+    "success_text": "Merci. Votre demande a bien été reçue ; une réponse vous sera apportée dans les meilleurs délais.",
+    "name": "Nom complet",
+    "sectors": [
+      "Industrie",
+      "Commerce & distribution",
+      "E-commerce",
+      "Services aux entreprises",
+      "Immobilier",
+      "Éducation & formation",
+      "Santé",
+      "Tourisme & hôtellerie",
+      "Technologie",
+      "Autre"
+    ],
+    "phone": "Téléphone",
+    "budgets": [
+      "Moins de 10 000 MAD",
+      "10 000 – 50 000 MAD",
+      "50 000 – 150 000 MAD",
+      "Plus de 150 000 MAD",
+      "À définir"
+    ],
+    "mode_business_text": "Croissance, acquisition, stratégie, audit, UX.",
+    "error_fields": "Merci de corriger les champs signalés.",
+    "privacy_link": "Politique de confidentialité",
+    "required_note": "Les champs marqués * sont obligatoires.",
+    "kicker": "Contact",
+    "role": "Fonction",
+    "need": "Besoin",
+    "seo_title": "Contact | Youssef El Ouardi",
+    "error_required": "Ce champ est obligatoire.",
+    "error_rate": "Trop de tentatives. Merci de réessayer plus tard.",
+    "sector_other": "Précisez le secteur",
+    "submit": "Envoyer le message",
+    "title": "Discutons d’un projet ou d’une *collaboration*",
+    "deadline": "Échéance",
+    "seo_description": "Contactez Youssef El Ouardi pour un projet de croissance, un audit stratégique ou une proposition de partenariat.",
+    "sending": "Envoi en cours…",
+    "deadlines": [
+      "Dès que possible",
+      "1 à 3 mois",
+      "3 à 6 mois",
+      "Plus de 6 mois"
+    ],
+    "select": "Sélectionner…",
+    "mode_business": "Business / ABEXEN",
+    "lead": "Vous souhaitez développer votre activité ou explorer une collaboration ? Présentez-moi votre projet en quelques lignes.",
+    "email": "Email professionnel",
+    "message_hint": "Contexte, objectifs, échéances : quelques lignes suffisent."
+  },
+  "nav": {
+    "contact": "Contact",
+    "lang_label": "Choisir la langue",
+    "about": "À propos",
+    "work": "Projets & réalisations",
+    "primary_label": "Navigation principale",
+    "close": "Fermer",
+    "insights": "Analyses & publications",
+    "home": "Accueile",
+    "menu": "Menu",
+    "skip": "Aller au contenu"
+  },
+  "meta": {
+    "lang": "fr",
+    "dir": "ltr",
+    "name": "Français",
+    "short": "FR",
+    "og_locale": "fr_MA"
+  },
+  "final_cta": {
+    "title": "Vous souhaitez développer votre activité ou explorer une *collaboration* ?",
+    "text": "Présentez-moi votre projet en quelques lignes.",
+    "business_kicker": "Business",
+    "business_title": "Développer votre activité",
+    "business_text": "Acquisition, stratégie, audit, architecture marketing, UX.",
+    "partnership_kicker": "Partnership",
+    "partnership_title": "Explorer un partenariat",
+    "partnership_text": "Distribution, co-développement, projets entrepreneuriaux."
+  },
+  "privacy": {
+    "seo_title": "Confidentialité & mentions légales | Youssef El Ouardi",
+    "seo_description": "Politique de confidentialité et mentions légales du site youssefelouardi.com.",
+    "title": "Confidentialité & mentions légales",
+    "updated": "Dernière mise à jour : novembre 2026",
+    "sections": [
+      {
+        "title": "Responsable du traitement",
+        "text": "Youssef El Ouardi, éditeur du site youssefelouardi.com. Contact : contact@youssefelouardi.com."
+      },
+      {
+        "title": "Données collectées",
+        "text": "Uniquement les données saisies dans le formulaire de contact : nom, email, entreprise ou projet, et, si vous les renseignez, fonction, téléphone, secteur, besoin, budget, échéance et message. Aucune donnée n’est collectée à votre insu."
+      },
+      {
+        "title": "Finalités",
+        "text": "Répondre à votre demande et assurer le suivi de l’échange. Si vous avez coché la case correspondante, vous envoyer occasionnellement des publications ; ce consentement est distinct et révocable à tout moment."
+      },
+      {
+        "title": "Destinataires",
+        "text": "Les demandes sont reçues par Youssef El Ouardi. Une demande Business peut être orientée vers ABEXEN, société fondée par Youssef El Ouardi, lorsque l’exécution de la mission le justifie ; vous en êtes informé avant tout échange avec son équipe. Aucune donnée n’est vendue ni cédée à des tiers à des fins commerciales."
+      },
+      {
+        "title": "Durée de conservation",
+        "text": "Les échanges sont conservés le temps nécessaire au traitement de la demande et au maximum 24 mois après le dernier contact, sauf obligation légale contraire."
+      },
+      {
+        "title": "Vos droits",
+        "text": "Conformément à la loi n° 09-08 relative à la protection des personnes physiques à l’égard du traitement des données à caractère personnel, vous disposez d’un droit d’accès, de rectification et d’opposition. Pour l’exercer, écrivez à contact@youssefelouardi.com. Vous pouvez également saisir la CNDP (www.cndp.ma)."
+      },
+      {
+        "title": "Cookies et mesure d’audience",
+        "text": "Ce site ne dépose pas de cookies publicitaires. Aucun outil de mesure d’audience nécessitant un consentement n’est activé sans votre accord, et aucune donnée nominative n’est transmise à un outil d’analyse."
+      }
+    ],
+    "legal_title": "Mentions légales",
+    "legal": [
+      {
+        "title": "Éditeur",
+        "text": "Youssef El Ouardi — contact@youssefelouardi.com."
+      },
+      {
+        "title": "Hébergement",
+        "text": "Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre."
+      },
+      {
+        "title": "Propriété intellectuelle",
+        "text": "Les textes, analyses et photographies de ce site sont la propriété de Youssef El Ouardi, sauf mention contraire. Les marques citées appartiennent à leurs propriétaires respectifs."
+      }
+    ]
+  },
+  "common": {
+    "period": "Période",
+    "breadcrumb": "Fil d’Ariane",
+    "sector": "Secteur",
+    "type_ebook": "E-book",
+    "external": "(nouvel onglet)",
+    "reading": "Progression de lecture",
+    "series_label": "Série",
+    "consent_accept": "Accepter",
+    "scroll": "Défiler",
+    "anonymized": "Mission anonymisée",
+    "available_in_fr": "Publication disponible en français",
+    "published_on": "Publié le",
+    "date_format_locale": "fr-FR",
+    "type_article": "Article",
+    "consent_text": "Avec votre accord, ce site mesure son audience de façon anonyme (Google Analytics). Aucune donnée personnelle n’est transmise.",
+    "status": "Statut",
+    "consent_title": "Mesure d’audience",
+    "role": "Rôle",
+    "by": "Par",
+    "language": "Langue",
+    "sources": "Sources",
+    "tags": "Thèmes",
+    "type_report": "Rapport stratégique",
+    "consent_refuse": "Refuser",
+    "lang_fr": "Français",
+    "back_top": "Haut de page"
+  },
+  "about": {
+    "timeline": [
+      {
+        "title": "Formation technique",
+        "text": "Électricité, puis mécatronique et robotique : une base d’ingénieur orientée systèmes, mesure et rigueur."
+      },
+      {
+        "title": "Missions de conseil",
+        "text": "Stratégie, audit, acquisition payante et évaluation de l’expérience utilisateur pour des entreprises clientes."
+      },
+      {
+        "title": "Création d’ABEXEN",
+        "text": "Fondation d’ABEXEN, société dédiée à la croissance et à la transformation digitale des entreprises."
+      },
+      {
+        "title": "Partenariats & projets",
+        "text": "Partenariats commerciaux et nouveaux projets entrepreneuriaux en cours de développement."
+      }
+    ],
+    "method": [
+      {
+        "title": "Comprendre",
+        "text": "Analyser le marché, l’offre et les chiffres réels avant de proposer quoi que ce soit."
+      },
+      {
+        "title": "Structurer",
+        "text": "Définir l’architecture d’acquisition, les priorités et les indicateurs qui comptent."
+      },
+      {
+        "title": "Exécuter",
+        "text": "Déployer, automatiser et documenter, avec des livrables concrets."
+      },
+      {
+        "title": "Mesurer",
+        "text": "Piloter par la rentabilité réelle, apprendre et ajuster."
+      }
+    ],
+    "vision_title": "Bâtir des activités *durables.*",
+    "expertise_kicker": "Expertise",
+    "vision_text": "Relier analyse, technologie et exécution pour créer de la valeur qui tient dans le temps, et construire des collaborations fondées sur des résultats vérifiables plutôt que sur des promesses.",
+    "portrait_alt": "Youssef El Ouardi assis, veste noire, mains jointes, dans un intérieur sombre éclairé d’orange",
+    "bio": "Entrepreneur et fondateur d’ABEXEN, mon parcours associe une formation technique en électricité et mécatronique-robotique, une expérience opérationnelle en marketing numérique et l’accompagnement stratégique d’entreprises. J’interviens sur les problématiques de croissance, d’acquisition, de stratégie commerciale, d’analyse de marché et, dans certaines missions, d’évaluation de l’expérience utilisateur. Mon ambition est de bâtir des activités durables et des collaborations fondées sur des résultats vérifiables.",
+    "vision_kicker": "Vision",
+    "expertise_title": "Domaines d’*expertise*",
+    "method_text": "Des décisions fondées sur des données vérifiables, une exécution mesurée, des engagements tenus.",
+    "method_kicker": "Méthode",
+    "timeline_kicker": "Chronologie",
+    "kicker": "À propos",
+    "tools_title": "Outils & *plateformes*",
+    "tools_note": "Outils utilisés dans mes missions. Les marques citées appartiennent à leurs propriétaires respectifs et ne sont pas des partenaires officiels.",
+    "seo_title": "À propos | Youssef El Ouardi",
+    "tools_kicker": "Outils",
+    "title": "Ingénierie, marketing et *entrepreneuriat.*",
+    "timeline_title": "Parcours *professionnel*",
+    "method_title": "Philosophie & *méthode*",
+    "seo_description": "Parcours de Youssef El Ouardi : formation technique en électricité et mécatronique-robotique, marketing numérique, conseil stratégique et fondation d’ABEXEN."
+  },
+  "notfound": {
+    "seo_title": "Page introuvable | Youssef El Ouardi",
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée.",
+    "home": "Retour à l’accueil"
+  },
+  "cta": {
+    "journey": "Découvrir mon parcours",
+    "partnership": "Proposer une collaboration",
+    "download": "Télécharger le rapport",
+    "back_work": "Retour aux réalisations",
+    "visit": "Visiter le site",
+    "work": "Voir mes réalisations",
+    "back_insights": "Retour aux publications",
+    "read": "Lire l’analyse",
+    "sent": "Message envoyé",
+    "all_insights": "Toutes les publications",
+    "project": "Discuter d’un projet"
+  },
+  "work": {
+    "empty_partnerships": "Aucun partenariat n’est publié pour le moment. Les partenariats sont présentés une fois l’accord de communication validé par chaque partie.",
+    "details": "Voir la fiche",
+    "cat_selected": "Réalisations & expérience",
+    "cat_ventures": "Ventures fondées",
+    "intro": "Chaque fiche indique le rôle exact, la période et le statut. Les projets en préparation et les missions sans accord de publication ne sont pas affichés.",
+    "empty_selected": "Aucune mission publiée pour le moment.",
+    "filter_label": "Filtrer par catégorie",
+    "empty_ventures": "Aucune venture publiée pour le moment.",
+    "kicker": "Work",
+    "deliverables": "Livrables",
+    "results": "Résultats vérifiables",
+    "seo_title": "Projets & réalisations | Youssef El Ouardi",
+    "title": "Projets & *réalisations*",
+    "cat_partnerships": "Partenariats stratégiques",
+    "objective": "Objectif",
+    "links": "Liens",
+    "filter_all": "Tout",
+    "seo_description": "Ventures fondées, partenariats stratégiques et missions sélectionnées de Youssef El Ouardi, fondateur d’ABEXEN.",
+    "interventions": "Interventions"
+  },
+  "expertise_items": [
+    {
+      "key": "growth",
+      "title": "Growth Engineering",
+      "text": "Concevoir des systèmes d’acquisition mesurables : tracking, campagnes, automatisation et pilotage par la rentabilité réelle plutôt que par les métriques de vitrine."
+    },
+    {
+      "key": "consulting",
+      "title": "Strategic Consulting & Audits",
+      "text": "Diagnostic stratégique, audit d’acquisition et recommandations priorisées pour éclairer les décisions de direction."
+    },
+    {
+      "key": "architecture",
+      "title": "Marketing Architecture",
+      "text": "Structurer offres, messages et parcours clients pour que chaque canal serve un objectif commercial précis."
+    },
+    {
+      "key": "bizdev",
+      "title": "Business Development",
+      "text": "Analyse de marché, stratégie commerciale et construction de partenariats durables."
+    },
+    {
+      "key": "ux",
+      "title": "UX Analysis",
+      "text": "Évaluation de l’expérience utilisateur, réalisée dans le cadre de missions confirmées."
+    }
+  ],
+  "footer": {
+    "positioning": "Croissance, stratégie et projets entrepreneuriaux — au service d’entreprises qui veulent des résultats vérifiables.",
+    "nav_title": "Navigation",
+    "elsewhere_title": "Ailleurs",
+    "contact_title": "Contact",
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales",
+    "rights": "Tous droits réservés."
+  },
+  "insights": {
+    "article_cta_title": "Un projet d’acquisition ou de croissance ?",
+    "filter_articles": "Articles",
+    "article_cta_text": "Présentez-moi votre contexte en quelques lignes.",
+    "filter_ebooks": "E-books",
+    "intro": "Analyses originales sur l’acquisition, la rentabilité et la data. Les téléchargements sont libres, sans inscription.",
+    "empty_reports": "Aucun rapport stratégique n’est publié pour le moment.",
+    "filter_label": "Filtrer les publications",
+    "empty_articles": "Aucun article publié dans cette catégorie.",
+    "empty_all": "Aucune publication pour le moment.",
+    "kicker": "Insights",
+    "seo_title": "Insights & Publications | Youssef El Ouardi",
+    "empty_ebooks": "Aucun e-book n’est publié pour le moment.",
+    "title": "Insights & *Publications*",
+    "filter_reports": "Rapports stratégiques",
+    "filter_all": "Tout",
+    "seo_description": "Articles, rapports stratégiques et e-books de Youssef El Ouardi sur l’acquisition, la rentabilité et la croissance des entreprises au Maroc."
+  },
+  "home": {
+    "intro": {
+      "kicker": "Parcours",
+      "title": "Une culture d’ingénieur appliquée à la *croissance* des entreprises.",
+      "text": "Formé en électricité puis en mécatronique-robotique, j’ai construit mon expérience sur le terrain du marketing numérique, puis de l’accompagnement stratégique d’entreprises. Cette double culture — technique et business — structure ma façon de travailler : comprendre le système, mesurer ce qui compte, puis exécuter."
+    },
+    "collab": {
+      "kicker": "Collaboration",
+      "title": "Construire des projets *qui durent.*",
+      "text": "Je m’engage dans des partenariats, du développement de marché et des projets entrepreneuriaux portés par des objectifs clairs et des engagements vérifiables.",
+      "items": [
+        "Partenariats commerciaux",
+        "Développement de marché",
+        "Projets entrepreneuriaux"
+      ]
+    },
+    "expertise": {
+      "kicker": "Expertise",
+      "title": "Domaines d’*intervention*",
+      "link": "Détail de mes expertises"
+    },
+    "venture": {
+      "kicker": "Venture fondée",
+      "role": "Fondateur",
+      "title": "ABEXEN",
+      "text": "ABEXEN est la société que j’ai fondée, dédiée à la croissance et à la transformation digitale des entreprises : acquisition, architecture marketing et accompagnement stratégique.",
+      "note": "Ce site est mon site personnel. ABEXEN dispose de son propre site.",
+      "link": "Visiter abexenagency.com"
+    },
+    "seo_title": "Youssef El Ouardi | Entrepreneur & Business Builder",
+    "seo_description": "Entrepreneur et fondateur d’ABEXEN au Maroc : Growth Engineering, développement commercial, analyse stratégique et nouveaux projets.",
+    "hero": {
+      "eyebrow": "Entrepreneur & Business Builder",
+      "h1_line1": "Youssef",
+      "h1_line2": "El Ouardi",
+      "text": "Je développe des systèmes de croissance, accompagne la réflexion stratégique des entreprises et participe à la construction de projets entrepreneuriaux. Fondateur d’ABEXEN, je relie analyse, technologie et exécution pour créer de la valeur durable.",
+      "portrait_alt": "Portrait de Youssef El Ouardi en costume sombre, sur fond noir avec un trait de lumière orange",
+      "meta_role": "Fondateur — ABEXEN",
+      "meta_place": "Basé au Maroc"
+    },
+    "selected": {
+      "kicker": "Réalisations",
+      "title": "Sélection de *missions*",
+      "text": "Des expériences présentées avec exactitude. Lorsque l’accord de publication n’est pas acquis, la mission est anonymisée."
+    },
+    "insights": {
+      "kicker": "Analyses",
+      "title": "Analyses & *publications*",
+      "text": "Extraits de la série stratégique « L’ingénierie de l’acquisition » : rentabilité, acquisition et data appliquées au marché marocain."
+    }
+  }
+}

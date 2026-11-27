@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "lang": "en",
+    "dir": "ltr",
+    "name": "English",
+    "short": "EN",
+    "og_locale": "en_US"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "work": "Work",
+    "insights": "Insights",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "lang_label": "Choose language",
+    "primary_label": "Main navigation"
+  },
+  "cta": {
+    "journey": "Explore my journey",
+    "work": "Explore my work",
+    "project": "Discuss a project",
+    "partnership": "Propose a partnership",
+    "read": "Read the analysis",
+    "download": "Download report",
+    "sent": "Message sent",
+    "all_insights": "All publications",
+    "back_work": "Back to work",
+    "back_insights": "Back to publications",
+    "visit": "Visit website"
+  },
+  "common": {
+    "breadcrumb": "Breadcrumb",
+    "by": "By",
+    "published_on": "Published on",
+    "language": "Language",
+    "lang_fr": "French",
+    "available_in_fr": "Available in French",
+    "external": "(opens in a new tab)",
+    "status": "Status",
+    "role": "Role",
+    "period": "Period",
+    "sector": "Sector",
+    "anonymized": "Anonymised engagement",
+    "type_article": "Article",
+    "type_report": "Strategic report",
+    "type_ebook": "E-book",
+    "series_label": "Series",
+    "tags": "Topics",
+    "sources": "Sources",
+    "date_format_locale": "en-GB",
+    "scroll": "Scroll",
+    "back_top": "Back to top",
+    "reading": "Reading progress",
+    "consent_title": "Audience measurement",
+    "consent_text": "With your consent, this site measures its audience anonymously (Google Analytics). No personal data is shared.",
+    "consent_accept": "Accept",
+    "consent_refuse": "Decline"
+  },
+  "home": {
+    "seo_title": "Youssef El Ouardi | Entrepreneur & Business Builder",
+    "seo_description": "Entrepreneur and founder of ABEXEN in Morocco: growth engineering, business development, strategic analysis and new ventures.",
+    "hero": {
+      "eyebrow": "Entrepreneur & Business Builder",
+      "h1_line1": "Youssef",
+      "h1_line2": "El Ouardi",
+      "text": "I build growth systems, support companies with strategic thinking, and contribute to entrepreneurial ventures. As the founder of ABEXEN, I connect analysis, technology, and execution to create lasting value.",
+      "portrait_alt": "Portrait of Youssef El Ouardi in a dark suit, against a black background with a streak of orange light",
+      "meta_role": "Founder — ABEXEN",
+      "meta_place": "Based in Morocco"
+    },
+    "intro": {
+      "kicker": "Background",
+      "title": "An engineer’s mindset applied to business *growth.*",
+      "text": "Trained in electrical engineering and then mechatronics and robotics, I built my experience in hands-on digital marketing and later in strategic consulting for companies. That dual culture — technical and commercial — shapes how I work: understand the system, measure what matters, then execute."
+    },
+    "expertise": {
+      "kicker": "Expertise",
+      "title": "Areas of *work*",
+      "link": "More on my expertise"
+    },
+    "venture": {
+      "kicker": "Founded venture",
+      "role": "Founder",
+      "title": "ABEXEN",
+      "text": "ABEXEN is the company I founded, dedicated to business growth and digital transformation: acquisition, marketing architecture and strategic support.",
+      "note": "This is my personal website. ABEXEN has its own website.",
+      "link": "Visit abexenagency.com"
+    },
+    "selected": {
+      "kicker": "Work",
+      "title": "Selected *engagements*",
+      "text": "Experience described accurately. Where publication has not been approved, the engagement is anonymised."
+    },
+    "insights": {
+      "kicker": "Insights",
+      "title": "Insights & *publications*",
+      "text": "From the strategic series “The Engineering of Acquisition”: profitability, acquisition and data applied to the Moroccan market. Currently published in French."
+    },
+    "collab": {
+      "kicker": "Collaboration",
+      "title": "Building ventures *that last.*",
+      "text": "I take part in partnerships, market development and entrepreneurial projects driven by clear objectives and verifiable commitments.",
+      "items": [
+        "Commercial partnerships",
+        "Market development",
+        "Entrepreneurial ventures"
+      ]
+    }
+  },
+  "final_cta": {
+    "title": "Looking to grow your business or explore a *partnership?*",
+    "text": "Tell me about your project.",
+    "business_kicker": "Business",
+    "business_title": "Grow your business",
+    "business_text": "Acquisition, strategy, audits, marketing architecture, UX.",
+    "partnership_kicker": "Partnership",
+    "partnership_title": "Explore a partnership",
+    "partnership_text": "Distribution, co-development, entrepreneurial ventures."
+  },
+  "expertise_items": [
+    {
+      "key": "growth",
+      "title": "Growth Engineering",
+      "text": "Designing measurable acquisition systems: tracking, campaigns, automation and decisions driven by real profitability rather than vanity metrics."
+    },
+    {
+      "key": "consulting",
+      "title": "Strategic Consulting & Audits",
+      "text": "Strategic diagnosis, acquisition audits and prioritised recommendations that inform leadership decisions."
+    },
+    {
+      "key": "architecture",
+      "title": "Marketing Architecture",
+      "text": "Structuring offers, messaging and customer journeys so every channel serves a precise commercial goal."
+    },
+    {
+      "key": "bizdev",
+      "title": "Business Development",
+      "text": "Market analysis, commercial strategy and building lasting partnerships."
+    },
+    {
+      "key": "ux",
+      "title": "UX Analysis",
+      "text": "User-experience evaluation, carried out within confirmed engagements."
+    }
+  ],
+  "about": {
+    "seo_title": "About | Youssef El Ouardi",
+    "seo_description": "Youssef El Ouardi’s background: technical training in electrical engineering and mechatronics/robotics, digital marketing, strategic consulting and founding ABEXEN.",
+    "kicker": "About",
+    "title": "Engineering, marketing and *entrepreneurship.*",
+    "portrait_alt": "Youssef El Ouardi seated in a black jacket, hands clasped, in a dark interior lit with orange",
+    "bio": "I am an entrepreneur and the founder of ABEXEN. My background combines technical training in electrical engineering and mechatronics/robotics with hands-on digital marketing and strategic consulting experience. My work spans growth systems, customer acquisition, business development, market analysis and, for selected engagements, user-experience evaluation. I aim to build sustainable businesses and evidence-based partnerships.",
+    "timeline_kicker": "Timeline",
+    "timeline_title": "Professional *path*",
+    "timeline": [
+      {
+        "title": "Technical training",
+        "text": "Electrical engineering, then mechatronics and robotics: an engineering foundation built on systems, measurement and rigour."
+      },
+      {
+        "title": "Consulting engagements",
+        "text": "Strategy, audits, paid acquisition and user-experience evaluation for client companies."
+      },
+      {
+        "title": "Founding ABEXEN",
+        "text": "Founded ABEXEN, a company dedicated to business growth and digital transformation."
+      },
+      {
+        "title": "Partnerships & ventures",
+        "text": "Commercial partnerships and new entrepreneurial projects currently in development."
+      }
+    ],
+    "method_kicker": "Method",
+    "method_title": "Philosophy & *method*",
+    "method_text": "Decisions grounded in verifiable data, measured execution, commitments kept.",
+    "method": [
+      {
+        "title": "Understand",
+        "text": "Analyse the market, the offer and the real numbers before proposing anything."
+      },
+      {
+        "title": "Structure",
+        "text": "Define the acquisition architecture, the priorities and the metrics that matter."
+      },
+      {
+        "title": "Execute",
+        "text": "Deploy, automate and document, with concrete deliverables."
+      },
+      {
+        "title": "Measure",
+        "text": "Steer by real profitability, learn and adjust."
+      }
+    ],
+    "expertise_kicker": "Expertise",
+    "expertise_title": "Areas of *expertise*",
+    "tools_kicker": "Tools",
+    "tools_title": "Tools & *platforms*",
+    "tools_note": "Tools I use in my work. All trademarks belong to their respective owners; listing them does not imply an official partnership.",
+    "vision_kicker": "Vision",
+    "vision_title": "Building *sustainable* businesses.",
+    "vision_text": "Connecting analysis, technology and execution to create value that lasts, and building collaborations on verifiable results rather than promises."
+  },
+  "work": {
+    "seo_title": "Work | Youssef El Ouardi",
+    "seo_description": "Owned ventures, strategic partnerships and selected engagements of Youssef El Ouardi, founder of ABEXEN.",
+    "kicker": "Work",
+    "title": "Selected *work*",
+    "intro": "Each entry states the exact role, period and status. Projects in preparation and engagements without publication approval are not shown.",
+    "cat_ventures": "Owned Ventures",
+    "cat_partnerships": "Strategic Partnerships",
+    "cat_selected": "Selected Work & Experience",
+    "empty_ventures": "No venture published yet.",
+    "empty_partnerships": "No partnership is published yet. Partnerships are presented once every party has approved public communication.",
+    "empty_selected": "No engagement published yet.",
+    "filter_label": "Filter by category",
+    "filter_all": "All",
+    "objective": "Objective",
+    "interventions": "Scope of work",
+    "deliverables": "Deliverables",
+    "links": "Links",
+    "details": "View details",
+    "results": "Verifiable results"
+  },
+  "insights": {
+    "seo_title": "Insights & Publications | Youssef El Ouardi",
+    "seo_description": "Articles, strategic reports and e-books by Youssef El Ouardi on acquisition, profitability and business growth in Morocco.",
+    "kicker": "Insights",
+    "title": "Insights & *Publications*",
+    "intro": "Original analysis on acquisition, profitability and data. Downloads are free, no sign-up required. Current publications are in French.",
+    "filter_label": "Filter publications",
+    "filter_all": "All",
+    "filter_articles": "Articles",
+    "filter_reports": "Strategic Reports",
+    "filter_ebooks": "E-Books",
+    "empty_all": "No publications yet.",
+    "empty_articles": "No article published in this category.",
+    "empty_reports": "No strategic report is published yet.",
+    "empty_ebooks": "No e-book is published yet.",
+    "article_cta_title": "Working on acquisition or growth?",
+    "article_cta_text": "Tell me about your context in a few lines."
+  },
+  "contact": {
+    "seo_title": "Contact | Youssef El Ouardi",
+    "seo_description": "Contact Youssef El Ouardi about a growth project, a strategic audit or a partnership proposal.",
+    "kicker": "Contact",
+    "title": "Let’s discuss a project or a *partnership*",
+    "lead": "Looking to grow your business or explore a partnership? Tell me about your project.",
+    "mode_legend": "Type of request",
+    "mode_business": "Business / ABEXEN",
+    "mode_business_text": "Growth, acquisition, strategy, audits, UX.",
+    "mode_partnership": "Partnership / Ventures",
+    "mode_partnership_text": "Distribution, partnership, co-development.",
+    "required_note": "Fields marked * are required.",
+    "name": "Full name",
+    "email": "Business email",
+    "company_business": "Company",
+    "company_partnership": "Company or project",
+    "role": "Job title",
+    "phone": "Phone",
+    "sector": "Sector",
+    "sector_other": "Specify the sector",
+    "need": "Need",
+    "need_other": "Specify the need",
+    "message": "Message",
+    "message_hint": "Context, goals, timing — a few lines are enough.",
+    "budget": "Indicative budget",
+    "deadline": "Timeline",
+    "optional": "optional",
+    "select": "Select…",
+    "sectors": [
+      "Industry",
+      "Retail & distribution",
+      "E-commerce",
+      "Business services",
+      "Real estate",
+      "Education & training",
+      "Healthcare",
+      "Tourism & hospitality",
+      "Technology",
+      "Other"
+    ],
+    "needs_business": [
+      "Ads",
+      "SEO",
+      "Web",
+      "CRM",
+      "Strategy",
+      "Audit",
+      "UX",
+      "Other"
+    ],
+    "needs_partnership": [
+      "Distribution",
+      "Partnership",
+      "Co-development",
+      "Other"
+    ],
+    "budgets": [
+      "Under 10,000 MAD",
+      "10,000 – 50,000 MAD",
+      "50,000 – 150,000 MAD",
+      "Over 150,000 MAD",
+      "To be defined"
+    ],
+    "deadlines": [
+      "As soon as possible",
+      "1 to 3 months",
+      "3 to 6 months",
+      "More than 6 months"
+    ],
+    "privacy_title": "Your data",
+    "privacy_text": "The information you send is processed by Youssef El Ouardi, the data controller, solely to answer your request. A Business request may be referred to ABEXEN, the company I founded, when it is best placed to handle it; you will be told before any exchange with its team. No data is sold or shared for advertising. You have the right to access, rectify and object (Moroccan law 09-08).",
+    "privacy_link": "Privacy policy",
+    "marketing": "I agree to occasionally receive publications and news by email (optional, can be withdrawn at any time).",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success_text": "Thank you. Your request has been received and you will get a reply as soon as possible.",
+    "error_generic": "Sending failed. Please try again shortly or write directly to the address below.",
+    "error_rate": "Too many attempts. Please try again later.",
+    "error_fields": "Please correct the highlighted fields.",
+    "error_required": "This field is required.",
+    "error_email": "Invalid email address.",
+    "direct": "Prefer email?",
+    "another": "Send another request"
+  },
+  "privacy": {
+    "seo_title": "Privacy & legal notice | Youssef El Ouardi",
+    "seo_description": "Privacy policy and legal notice for youssefelouardi.com.",
+    "title": "Privacy & legal notice",
+    "updated": "Last updated: November 2026",
+    "sections": [
+      {
+        "title": "Data controller",
+        "text": "Youssef El Ouardi, publisher of youssefelouardi.com. Contact: contact@youssefelouardi.com."
+      },
+      {
+        "title": "Data collected",
+        "text": "Only the data entered in the contact form: name, email, company or project and, if provided, job title, phone, sector, need, budget, timeline and message. No data is collected without your knowledge."
+      },
+      {
+        "title": "Purposes",
+        "text": "Answering your request and following up on the conversation. If you ticked the corresponding box, occasionally sending you publications; this consent is separate and can be withdrawn at any time."
+      },
+      {
+        "title": "Recipients",
+        "text": "Requests are received by Youssef El Ouardi. A Business request may be referred to ABEXEN, the company founded by Youssef El Ouardi, when delivering the engagement requires it; you are informed before any exchange with its team. No data is sold or transferred to third parties for commercial purposes."
+      },
+      {
+        "title": "Retention",
+        "text": "Exchanges are kept for as long as needed to handle the request and at most 24 months after the last contact, unless the law requires otherwise."
+      },
+      {
+        "title": "Your rights",
+        "text": "Under Moroccan law no. 09-08 on the protection of individuals with regard to the processing of personal data, you have the right to access, rectify and object. To exercise these rights, write to contact@youssefelouardi.com. You may also contact the CNDP (www.cndp.ma)."
+      },
+      {
+        "title": "Cookies and analytics",
+        "text": "This site sets no advertising cookies. No analytics tool requiring consent is enabled without your agreement, and no personal data is sent to any analytics tool."
+      }
+    ],
+    "legal_title": "Legal notice",
+    "legal": [
+      {
+        "title": "Publisher",
+        "text": "Youssef El Ouardi — contact@youssefelouardi.com."
+      },
+      {
+        "title": "Hosting",
+        "text": "Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Cyprus."
+      },
+      {
+        "title": "Intellectual property",
+        "text": "Texts, analyses and photographs on this site belong to Youssef El Ouardi unless stated otherwise. Trademarks mentioned belong to their respective owners."
+      }
+    ]
+  },
+  "footer": {
+    "positioning": "Growth, strategy and entrepreneurial ventures — for companies that want verifiable results.",
+    "nav_title": "Navigation",
+    "elsewhere_title": "Elsewhere",
+    "contact_title": "Contact",
+    "privacy": "Privacy",
+    "legal": "Legal notice",
+    "rights": "All rights reserved."
+  },
+  "notfound": {
+    "seo_title": "Page not found | Youssef El Ouardi",
+    "title": "Page not found",
+    "text": "This page does not exist or has been moved.",
+    "home": "Back to home"
+  }
+}

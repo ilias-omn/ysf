@@ -1,0 +1,140 @@
+{
+  "items": [
+    {
+      "slug": "abexen",
+      "name": "ABEXEN",
+      "category": "ventures",
+      "publish_state": "published",
+      "anonymized": false,
+      "external_url": "https://www.abexenagency.com/",
+      "logo": "",
+      "permission": "Société fondée par Youssef El Ouardi",
+      "sort": 1,
+      "fr": {
+        "role": "Fondateur — Growth Engineering & Digital Transformation",
+        "period": "",
+        "status": "Active",
+        "sector": "Croissance & transformation digitale",
+        "summary": "Société fondée par Youssef El Ouardi, dédiée à la croissance et à la transformation digitale des entreprises.",
+        "objective": "Accompagner les entreprises dans leur croissance en reliant stratégie, acquisition, technologie et exécution.",
+        "interventions": ["Growth Engineering et systèmes d’acquisition", "Architecture marketing", "Transformation digitale", "Accompagnement stratégique"],
+        "deliverables": [],
+        "results": []
+      },
+      "en": {
+        "role": "Founder — Growth Engineering & Digital Transformation",
+        "period": "",
+        "status": "Active",
+        "sector": "Growth & digital transformation",
+        "summary": "Company founded by Youssef El Ouardi, dedicated to business growth and digital transformation.",
+        "objective": "Help companies grow by connecting strategy, acquisition, technology and execution.",
+        "interventions": ["Growth engineering and acquisition systems", "Marketing architecture", "Digital transformation", "Strategic support"],
+        "deliverables": [],
+        "results": []
+      },
+      "ar": {
+        "role": "المؤسس — هندسة النمو والتحول الرقمي",
+        "period": "",
+        "status": "نشطة",
+        "sector": "النمو والتحول الرقمي",
+        "summary": "شركة أسسها يوسف الوردي، تُعنى بنمو الشركات وتحولها الرقمي.",
+        "objective": "مرافقة الشركات في نموها عبر الربط بين الاستراتيجية والاكتساب والتكنولوجيا والتنفيذ.",
+        "interventions": ["هندسة النمو وأنظمة الاكتساب", "الهندسة التسويقية", "التحول الرقمي", "المرافقة الاستراتيجية"],
+        "deliverables": [],
+        "results": []
+      }
+    },
+    {
+      "slug": "acquisition-offre-formation",
+      "name": "",
+      "category": "selected",
+      "publish_state": "published",
+      "anonymized": true,
+      "external_url": "",
+      "logo": "",
+      "permission": "Version anonymisée (cahier des charges §04-5) — à remplacer par la fiche nominative si autorisation obtenue",
+      "sort": 1,
+      "fr": {
+        "title": "Acquisition payante & stratégie d’offre",
+        "role": "Consultant — Paid Ads, stratégie d’offre commerciale, conseil stratégique & UX",
+        "period": "2024 – avril 2025",
+        "status": "Mission terminée",
+        "sector": "Éducation & formation",
+        "summary": "Accompagnement d’un organisme de formation sur l’acquisition payante, la structuration de ses offres et l’expérience utilisateur.",
+        "objective": "Structurer l’acquisition payante et la présentation des offres commerciales d’un organisme de formation.",
+        "interventions": ["Gestion des campagnes publicitaires (Ads) et du budget média", "Structuration et présentation des offres commerciales", "Diagnostic stratégique", "Analyse de l’expérience utilisateur (UX)"],
+        "deliverables": [],
+        "results": []
+      },
+      "en": {
+        "title": "Paid acquisition & offer strategy",
+        "role": "Consultant — Paid ads, commercial offer strategy, strategic consulting & UX",
+        "period": "2024 – April 2025",
+        "status": "Completed",
+        "sector": "Education & training",
+        "summary": "Supported a training organisation on paid acquisition, offer structuring and user experience.",
+        "objective": "Structure the paid acquisition and the presentation of commercial offers for a training organisation.",
+        "interventions": ["Ad campaign and media budget management", "Structuring and presenting commercial offers", "Strategic diagnosis", "User-experience (UX) analysis"],
+        "deliverables": [],
+        "results": []
+      },
+      "ar": {
+        "title": "الاكتساب المدفوع واستراتيجية العرض",
+        "role": "مستشار — الإعلانات المدفوعة، واستراتيجية العرض التجاري، والاستشارة الاستراتيجية وتجربة المستخدم",
+        "period": "2024 – أبريل 2025",
+        "status": "مهمة منتهية",
+        "sector": "التعليم والتكوين",
+        "summary": "مرافقة مؤسسة تكوين في مجال الاكتساب المدفوع وهيكلة العروض وتجربة المستخدم.",
+        "objective": "هيكلة الاكتساب المدفوع وطريقة تقديم العروض التجارية لمؤسسة تكوين.",
+        "interventions": ["إدارة الحملات الإعلانية والميزانية الإعلامية", "هيكلة العروض التجارية وتقديمها", "التشخيص الاستراتيجي", "تحليل تجربة المستخدم"],
+        "deliverables": [],
+        "results": []
+      }
+    },
+    {
+      "slug": "ibme-board", "name": "IBME Board", "category": "partnerships", "publish_state": "draft", "anonymized": false,
+      "external_url": "https://www.ibmeboard.com/", "logo": "", "sort": 1,
+      "permission": "Brouillon jusqu’à accord public + validation juridique des allégations",
+      "fr": { "role": "Strategic Business Partner — Market Analysis & Indirect Business Development", "period": "", "status": "Accord de partage des bénéfices, sans equity actuellement", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+    },
+    {
+      "slug": "abk-invest", "name": "ABK Invest", "category": "selected", "publish_state": "draft", "anonymized": false,
+      "external_url": "https://www.abk.ma/", "logo": "", "sort": 2,
+      "permission": "Brouillon / anonymisation — préciser mission personnelle puis travail ABEXEN",
+      "fr": { "role": "Consulting, Strategic Audit & UX Evaluation", "period": "", "status": "", "sector": "", "summary": "", "objective": "", "interventions": ["Diagnostic stratégique", "Conseil", "Évaluation de l’expérience utilisateur", "Marketing / growth selon missions attestées"], "deliverables": [], "results": [] }
+    },
+    {
+      "slug": "german-plus", "name": "German Plus", "category": "selected", "publish_state": "draft", "anonymized": false,
+      "external_url": "https://germanplus.org/", "logo": "", "sort": 3,
+      "permission": "Brouillon / autorisation — remplace la fiche anonymisée une fois publiée",
+      "fr": { "role": "Paid Ads, Commercial Offer Strategy, Strategic Consulting & UX Analysis", "period": "2024 – avril 2025", "status": "Mission terminée", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+    },
+    {
+      "slug": "global-home-stay", "name": "Global Home Stay", "category": "selected", "publish_state": "draft", "anonymized": false,
+      "external_url": "https://homestayofficial.com/", "logo": "", "sort": 4,
+      "permission": "Brouillon / autorisation — ne pas affirmer UX sans preuve",
+      "fr": { "role": "Consulting et interventions digitales", "period": "", "status": "", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+    },
+    {
+      "slug": "indusprocess", "name": "INDUSPROCESS", "category": "selected", "publish_state": "draft", "anonymized": false,
+      "external_url": "https://indusproces.com/", "logo": "", "sort": 5,
+      "permission": "Brouillon / autorisation — vérifier l’URL ; distinguer prestation personnelle et ABEXEN",
+      "fr": { "role": "Consulting / développement digital", "period": "", "status": "", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+    },
+    {
+      "slug": "ecommerce-electromenager", "name": "E-commerce électroménager", "category": "ventures", "publish_state": "draft", "anonymized": false,
+      "external_url": "", "logo": "", "sort": 2, "permission": "Future venture — brouillon",
+      "fr": { "role": "", "period": "", "status": "Future venture : vente sans stock prévue", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+    },
+    {
+      "slug": "climatisation-systemes-eau", "name": "Climatisation & systèmes d’eau", "category": "ventures", "publish_state": "draft", "anonymized": false,
+      "external_url": "", "logo": "", "sort": 3, "permission": "Brouillon jusqu’à annonce autorisée",
+      "fr": { "role": "", "period": "", "status": "Venture in development (si construction réelle confirmée)", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+    },
+    {
+      "slug": "immobilier-vente-location", "name": "Immobilier vente & location", "category": "ventures", "publish_state": "draft", "anonymized": false,
+      "external_url": "", "logo": "", "sort": 4, "permission": "Brouillon — participation à 50 % envisagée, non acquise",
+      "fr": { "role": "", "period": "", "status": "Projet en structuration : collecte de données + infrastructure digitale", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+    }
+  ]
+}

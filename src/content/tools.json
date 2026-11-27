@@ -1,0 +1,39 @@
+{
+  "groups": [
+    { "key": "ads", "sort": 1, "label": { "fr": "Publicité & acquisition", "en": "Advertising & Acquisition", "ar": "الإعلان والاكتساب" },
+      "items": [
+        { "name": "Google Ads", "visible": true, "sort": 1 },
+        { "name": "Meta Ads", "visible": true, "sort": 2 },
+        { "name": "LinkedIn Ads", "visible": true, "sort": 3 },
+        { "name": "Apollo", "visible": true, "sort": 4 }
+      ] },
+    { "key": "measure", "sort": 2, "label": { "fr": "Mesure & intelligence", "en": "Measurement & Intelligence", "ar": "القياس والتحليل" },
+      "items": [
+        { "name": "Google Analytics", "visible": true, "sort": 1 },
+        { "name": "Semrush", "visible": true, "sort": 2 },
+        { "name": "Power BI", "visible": true, "sort": 3 },
+        { "name": "Excel", "visible": true, "sort": 4 }
+      ] },
+    { "key": "ops", "sort": 3, "label": { "fr": "Automatisation, CRM & opérations", "en": "Automation, CRM & Ops", "ar": "الأتمتة وإدارة العملاء والعمليات" },
+      "items": [
+        { "name": "n8n", "visible": true, "sort": 1 },
+        { "name": "Brevo", "visible": true, "sort": 2 },
+        { "name": "Odoo", "visible": true, "sort": 3 }
+      ] },
+    { "key": "dev", "sort": 4, "label": { "fr": "Développement & infrastructure", "en": "Development & Infrastructure", "ar": "التطوير والبنية التحتية" },
+      "items": [
+        { "name": "Supabase", "visible": true, "sort": 1 },
+        { "name": "Vercel", "visible": true, "sort": 2 }
+      ] },
+    { "key": "design", "sort": 5, "label": { "fr": "Design & organisation", "en": "Design & Organization", "ar": "التصميم والتنظيم" },
+      "items": [
+        { "name": "Figma", "visible": true, "sort": 1 },
+        { "name": "Notion", "visible": true, "sort": 2 }
+      ] },
+    { "key": "ai", "sort": 6, "label": { "fr": "IA", "en": "AI", "ar": "الذكاء الاصطناعي" },
+      "items": [
+        { "name": "OpenAI", "visible": true, "sort": 1 },
+        { "name": "Claude", "visible": true, "sort": 2 }
+      ] }
+  ]
+}

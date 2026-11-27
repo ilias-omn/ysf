@@ -1,0 +1,12 @@
+{
+  "rules": [
+    { "from": "/blog/ingenierie-acquisition", "to": "/fr/insights/articles/ingenierie-acquisition/" },
+    { "from": "/blog/ingenierie-roi-maroc", "to": "/fr/insights/articles/ingenierie-roi-maroc/" },
+    { "from": "/blog/roas-vs-roi", "to": "/fr/insights/articles/roas-vs-roi/" },
+    { "from": "/blog/optimisation-cpa", "to": "/fr/insights/articles/optimisation-cpa/" },
+    { "from": "/blog/optimisation-cpa-maroc", "to": "/fr/insights/articles/optimisation-cpa/" },
+    { "from": "/blog/neuromarketing-maroc", "to": "/fr/insights/articles/neuromarketing-maroc/" },
+    { "from": "/blog/ecosysteme-croissance-data", "to": "/fr/insights/articles/ecosysteme-croissance-data/" },
+    { "from": "/blog", "to": "/fr/insights/" }
+  ]
+}

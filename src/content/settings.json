@@ -1,0 +1,20 @@
+{
+  "site_url": "https://youssefelouardi.com",
+  "header_label": "ABEXEN",
+  "wordmark": "YOUSSEF EL OUARDI",
+  "signature": "Entrepreneur & Business Builder",
+  "slogan": "Building Businesses. Creating Value.",
+  "contact_email": "contact@youssefelouardi.com",
+  "portrait_home": "/assets/img/youssef-el-ouardi-portrait.jpg",
+  "portrait_about": "/assets/img/youssef-el-ouardi-studio.jpg",
+  "socials": {
+    "linkedin": "https://www.linkedin.com/in/youssef-el-ouardi360/",
+    "instagram": "",
+    "facebook": ""
+  },
+  "abexen_url": "https://www.abexenagency.com/",
+  "analytics": {
+    "ga4_id": "",
+    "note": "Laisser vide tant que le bandeau de consentement n'est pas validé. Aucune donnée nominative ne doit être envoyée."
+  }
+}

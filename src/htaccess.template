@@ -1,0 +1,48 @@
+# youssefelouardi.com — Apache / LiteSpeed (Hostinger)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS + domaine sans www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://youssefelouardi.com%{REQUEST_URI} [R=301,L]
+
+# Racine -> français par défaut (pas de géolocalisation forcée)
+RewriteRule ^$ /fr/ [R=301,L]
+
+# Redirections 301 (générées depuis src/content/redirects.json)
+# {{REDIRECTS}}
+
+# Ajout du slash final pour les dossiers
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\.[a-z0-9]+$ [NC]
+RewriteCond %{REQUEST_FILENAME}/ -d
+RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+Header always set Strict-Transport-Security "max-age=31536000"
+<FilesMatch "\.(css|js|jpg|jpeg|png|webp|avif|svg|woff2|pdf)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "public, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>
+
+# Fichiers sensibles
+<FilesMatch "^(\.|_redirects\.json$|.*\.(log|json\.bak|md)$)">
+Require all denied
+</FilesMatch>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>
