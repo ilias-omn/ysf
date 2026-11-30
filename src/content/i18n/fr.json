@@ -26,6 +26,7 @@
     "privacy_text": "Les informations transmises sont traitées par Youssef El Ouardi, responsable du traitement, uniquement pour répondre à votre demande. Une demande Business peut être orientée vers ABEXEN, la société que j’ai fondée, lorsqu’elle est la mieux placée pour la traiter ; cette orientation vous sera indiquée avant tout échange avec son équipe. Aucune donnée n’est vendue ni transmise à des fins publicitaires. Vous disposez de droits d’accès, de rectification et d’opposition (loi 09-08).",
     "error_email": "Adresse email invalide.",
     "budget": "Budget indicatif",
+    "budget_placeholder": "",
     "marketing": "J’accepte de recevoir occasionnellement des publications et actualités par email (facultatif, révocable à tout moment).",
     "sector": "Secteur",
     "message": "Message",
@@ -91,7 +92,7 @@
     "primary_label": "Navigation principale",
     "close": "Fermer",
     "insights": "Analyses & publications",
-    "home": "Accueile",
+    "home": "Accueileee",
     "menu": "Menu",
     "skip": "Aller au contenu"
   },
@@ -246,7 +247,19 @@
     "title": "Ingénierie, marketing et *entrepreneuriat.*",
     "timeline_title": "Parcours *professionnel*",
     "method_title": "Philosophie & *méthode*",
-    "seo_description": "Parcours de Youssef El Ouardi : formation technique en électricité et mécatronique-robotique, marketing numérique, conseil stratégique et fondation d’ABEXEN."
+    "seo_description": "Parcours de Youssef El Ouardi : formation technique en électricité et mécatronique-robotique, marketing numérique, conseil stratégique et fondation d’ABEXEN.",
+    "glance_title": "",
+    "glance_summary": "",
+    "glance_role": "",
+    "glance_founder": "",
+    "glance_location": "",
+    "glance_location_value": "",
+    "glance_expertise": "",
+    "glance_background": "",
+    "glance_background_value": "",
+    "glance_partnership": "",
+    "glance_experience": "",
+    "glance_contact": ""
   },
   "notfound": {
     "seo_title": "Page introuvable | Youssef El Ouardi",
