@@ -94,8 +94,7 @@
     "insights": "Analyses & publications",
     "home": "Accueil",
     "menu": "Menu",
-    "skip": "Aller au contenu",
-    "credits": "Crédits"
+    "skip": "Aller au contenu"
   },
   "meta": {
     "lang": "fr",
@@ -260,7 +259,22 @@
     "glance_background_value": "Électricité, mécatronique et robotique",
     "glance_partnership": "Partenariat stratégique",
     "glance_experience": "Missions sélectionnées",
-    "glance_contact": "Contact"
+    "glance_contact": "Contact",
+    "team_kicker": "Équipe",
+    "team_title": "Avec qui je travaille",
+    "team_text": "Les personnes derrière ce site et ses projets.",
+    "team_youssef_summary": "Entrepreneur basé au Maroc, fondateur d’ABEXEN.",
+    "team_dev_summary": "Développeur web, en charge de la conception, du développement et de la mise en ligne de ce site.",
+    "team_role_label": "Rôle",
+    "team_dev_role": "Conception & développement web",
+    "team_scope_label": "Contributions",
+    "team_dev_scope": [
+      "Design et intégration",
+      "Site trilingue FR / EN / AR",
+      "Espace d’administration",
+      "SEO technique et GEO"
+    ],
+    "team_portfolio_label": "Portfolio"
   },
   "notfound": {
     "seo_title": "Page introuvable | Youssef El Ouardi",
@@ -407,24 +421,5 @@
       "title": "Analyses & *publications*",
       "text": "Extraits de la série stratégique « L’ingénierie de l’acquisition » : rentabilité, acquisition et data appliquées au marché marocain."
     }
-  },
-  "credits": {
-    "title": "Conception & développement du site",
-    "intro": "Le site de Youssef El Ouardi a été conçu et développé par Ilias Osmani.",
-    "summary": "Développeur web, en charge de la conception, du développement et de la mise en ligne de ce site.",
-    "name_label": "Nom",
-    "role_label": "Rôle",
-    "role_value": "Conception & développement web",
-    "scope_label": "Travaux réalisés",
-    "scope": [
-      "Design et intégration",
-      "Site trilingue FR / EN / AR",
-      "Espace d’administration du contenu",
-      "SEO technique et GEO",
-      "Performance et accessibilité"
-    ],
-    "cta": "Voir le portfolio d’Ilias Osmani",
-    "seo_title": "Crédits : conception & développement | Youssef El Ouardi",
-    "seo_description": "Crédits du site youssefelouardi.com : conception, développement web, SEO technique et mise en ligne par Ilias Osmani."
   }
 }

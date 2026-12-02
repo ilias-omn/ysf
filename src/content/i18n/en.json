@@ -16,8 +16,7 @@
     "close": "Close",
     "skip": "Skip to content",
     "lang_label": "Choose language",
-    "primary_label": "Main navigation",
-    "credits": "Credits"
+    "primary_label": "Main navigation"
   },
   "cta": {
     "journey": "Explore my journey",
@@ -215,7 +214,22 @@
     "glance_background_value": "Electrical engineering, mechatronics and robotics",
     "glance_partnership": "Strategic partnership",
     "glance_experience": "Selected engagements",
-    "glance_contact": "Contact"
+    "glance_contact": "Contact",
+    "team_kicker": "Team",
+    "team_title": "Who I work with",
+    "team_text": "The people behind this website and its projects.",
+    "team_youssef_summary": "Morocco-based entrepreneur, founder of ABEXEN.",
+    "team_dev_summary": "Web developer responsible for the design, development and launch of this website.",
+    "team_role_label": "Role",
+    "team_dev_role": "Web design & development",
+    "team_scope_label": "Contributions",
+    "team_dev_scope": [
+      "Design and front-end build",
+      "Trilingual site FR / EN / AR",
+      "Content admin area",
+      "Technical SEO and GEO"
+    ],
+    "team_portfolio_label": "Portfolio"
   },
   "work": {
     "seo_title": "Work | Youssef El Ouardi",
@@ -407,24 +421,5 @@
     "title": "Page not found",
     "text": "This page does not exist or has been moved.",
     "home": "Back to home"
-  },
-  "credits": {
-    "title": "Website design & development",
-    "intro": "Youssef El Ouardi’s website was designed and developed by Ilias Osmani.",
-    "summary": "Web developer responsible for the design, development and launch of this website.",
-    "name_label": "Name",
-    "role_label": "Role",
-    "role_value": "Web design & development",
-    "scope_label": "Work delivered",
-    "scope": [
-      "Design and front-end build",
-      "Trilingual site FR / EN / AR",
-      "Content admin area",
-      "Technical SEO and GEO",
-      "Performance and accessibility"
-    ],
-    "cta": "View Ilias Osmani’s portfolio",
-    "seo_title": "Credits: Design & Development | Youssef El Ouardi",
-    "seo_description": "Credits for youssefelouardi.com: design, web development, technical SEO and launch by Ilias Osmani."
   }
 }
