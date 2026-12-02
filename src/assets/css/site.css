@@ -848,7 +848,3 @@ html:not(.js) .field--other { display: flex; }
 @media (max-width: 860px) { .glance__list { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .glance__list div { grid-template-columns: 1fr; gap: 4px; } }
 .footer-credit { font-size: .8125rem; color: var(--muted); }
-.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 72px); }
-.team .glance { margin-top: 0; }
-.team .glance__list { grid-template-columns: 1fr; }
-@media (max-width: 860px) { .team { grid-template-columns: 1fr; gap: 48px; } }

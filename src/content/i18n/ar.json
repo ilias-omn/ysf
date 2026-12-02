@@ -218,18 +218,23 @@
     "team_kicker": "الفريق",
     "team_title": "مع من أعمل",
     "team_text": "الأشخاص الذين يقفون وراء هذا الموقع ومشاريعه.",
-    "team_youssef_summary": "رائد أعمال مقيم في المغرب، مؤسس ABEXEN.",
-    "team_dev_summary": "مطوّر ويب، مسؤول عن تصميم هذا الموقع وتطويره وإطلاقه.",
+    "team_dev_summary": "إلياس عثماني مطوّر ويب. صمّم موقع يوسف الوردي وطوّره: التصميم والبرمجة، والنسخة بثلاث لغات، ولوحة إدارة المحتوى، وتحسين محركات البحث التقني وGEO.",
     "team_role_label": "الدور",
-    "team_dev_role": "تصميم وتطوير الويب",
+    "team_dev_role": "مطوّر ويب",
     "team_scope_label": "المساهمات",
     "team_dev_scope": [
       "التصميم والبرمجة",
-      "موقع بثلاث لغات",
       "لوحة إدارة المحتوى",
-      "تحسين محركات البحث التقني وGEO"
+      "تحسين محركات البحث التقني وGEO",
+      "الأداء وإمكانية الوصول"
     ],
-    "team_portfolio_label": "معرض الأعمال"
+    "team_portfolio_label": "معرض الأعمال",
+    "team_with_label": "يتعاون مع",
+    "team_project_label": "المشروع",
+    "team_langs_label": "لغات الموقع",
+    "team_langs_value": "Français · English · العربية",
+    "team_tech_label": "التقنيات",
+    "team_tech_value": "Node.js · Sveltia CMS · Netlify"
   },
   "work": {
     "seo_title": "المشاريع والأعمال | يوسف الوردي",

@@ -218,18 +218,23 @@
     "team_kicker": "Team",
     "team_title": "Who I work with",
     "team_text": "The people behind this website and its projects.",
-    "team_youssef_summary": "Morocco-based entrepreneur, founder of ABEXEN.",
-    "team_dev_summary": "Web developer responsible for the design, development and launch of this website.",
+    "team_dev_summary": "Ilias Osmani is a web developer. He designed and built Youssef El Ouardi’s website: design, front-end build, trilingual version, content admin area, technical SEO and GEO.",
     "team_role_label": "Role",
-    "team_dev_role": "Web design & development",
+    "team_dev_role": "Web developer",
     "team_scope_label": "Contributions",
     "team_dev_scope": [
       "Design and front-end build",
-      "Trilingual site FR / EN / AR",
       "Content admin area",
-      "Technical SEO and GEO"
+      "Technical SEO and GEO",
+      "Performance and accessibility"
     ],
-    "team_portfolio_label": "Portfolio"
+    "team_portfolio_label": "Portfolio",
+    "team_with_label": "Works with",
+    "team_project_label": "Project",
+    "team_langs_label": "Site languages",
+    "team_langs_value": "Français · English · العربية",
+    "team_tech_label": "Technologies",
+    "team_tech_value": "Node.js · Sveltia CMS · Netlify"
   },
   "work": {
     "seo_title": "Work | Youssef El Ouardi",

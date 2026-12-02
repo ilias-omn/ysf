@@ -132,7 +132,7 @@ function header(l, section, switchTo) {
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open="${esc(t.nav.menu)}" data-close="${esc(t.nav.close)}"><span class="menu-toggle__label">${esc(t.nav.menu)}</span><span class="menu-toggle__icon" aria-hidden="true"></span></button>
     <div class="nav-panel" id="site-nav">
       <nav aria-label="${esc(t.nav.primary_label)}">
-        <ul class="nav-links">${item('home', '')}${item('about', 'about')}${item('work', 'work')}${item('insights', 'insights')}${settings.credit?.name ? item('credits', 'credits') : ''}</ul>
+        <ul class="nav-links">${item('home', '')}${item('about', 'about')}${item('work', 'work')}${item('insights', 'insights')}</ul>
       </nav>
       <div class="nav-tools">
         <ul class="lang-switch" aria-label="${esc(t.nav.lang_label)}">${langs}</ul>
@@ -154,7 +154,7 @@ function footer(l) {
     extLink(l, settings.abexen_url, 'ABEXEN', 'footer-link', 'data-event="outbound_abexen"'),
   ].filter(Boolean).map((x) => `<li>${x}</li>`).join('');
   const year = new Date().getFullYear();
-  const nav = [['home', ''], ['about', 'about'], ['work', 'work'], ['insights', 'insights'], ...(settings.credit?.name ? [['credits', 'credits']] : []), ['contact', 'contact']]
+  const nav = [['home', ''], ['about', 'about'], ['work', 'work'], ['insights', 'insights'], ['contact', 'contact']]
     .map(([k, p]) => `<li><a class="footer-link" href="${u(l, p)}">${roll(t.nav[k])}</a></li>`).join('');
   return `<footer class="site-footer">
   <div class="wrap">
@@ -170,7 +170,7 @@ function footer(l) {
     <p class="footer-giant" aria-hidden="true" lang="en" dir="ltr"><span>YOUSSEF</span><span>EL OUARDI</span></p>
     <div class="footer-bottom">
       <p>© <span data-year>${year}</span> Youssef El Ouardi. ${esc(t.footer.rights)}</p>
-      <p class="footer-legal"><a class="footer-link" href="${u(l, 'privacy')}">${esc(t.footer.privacy)}</a><a class="footer-link" href="${u(l, 'privacy')}#legal">${esc(t.footer.legal)}</a>${settings.credit?.name ? `<span class="footer-credit">${esc(t.footer.credit || '')} <a class="footer-link" href="${u(l, 'credits')}">${esc(settings.credit.name)}</a></span>` : ''}<a class="footer-link back-top" href="#main">${esc(t.common.back_top)} <span aria-hidden="true">↑</span></a></p>
+      <p class="footer-legal"><a class="footer-link" href="${u(l, 'privacy')}">${esc(t.footer.privacy)}</a><a class="footer-link" href="${u(l, 'privacy')}#legal">${esc(t.footer.legal)}</a>${settings.credit?.name ? `<span class="footer-credit">${esc(t.footer.credit || '')} <a class="footer-link" href="${u(l, 'about')}#team">${esc(settings.credit.name)}</a></span>` : ''}<a class="footer-link back-top" href="#main">${esc(t.common.back_top)} <span aria-hidden="true">↑</span></a></p>
     </div>
   </div>
 </footer>`;
@@ -531,9 +531,33 @@ ${finalCta(l)}`;
   </div>
 </section>
 
+${settings.credit?.name ? (() => {
+  // Team: presentation of the person credited for the website (settings.credit), same layout as "En bref"
+  const cr = settings.credit;
+  const card = (name, summary, rows) => `<article class="glance" data-reveal>
+      <h3 class="glance__title">${esc(name)}</h3>
+      <p class="glance__summary">${esc(summary)}</p>
+      <dl class="glance__list">${rows.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    </article>`;
+  return `<section class="section" id="team" aria-labelledby="team-title">
+  <div class="wrap">
+    ${sectionHead(l, { idx: '05', labelText: a.team_kicker, title: a.team_title, id: 'team-title', text: a.team_text })}
+    ${card(cr.name, a.team_dev_summary, [
+      [a.team_role_label, esc(a.team_dev_role)],
+      [a.team_with_label, esc(NAME[l])],
+      [a.team_project_label, `<a href="${u(l)}" dir="ltr">youssefelouardi.com</a>`],
+      [a.team_langs_label, esc(a.team_langs_value)],
+      [a.team_scope_label, (a.team_dev_scope || []).map(esc).join(' · ')],
+      [a.team_tech_label, esc(a.team_tech_value)],
+      [a.team_portfolio_label, cr.url ? `<a href="${esc(cr.url)}" target="_blank" rel="noopener" dir="ltr">${esc(cr.url.replace(/^https?:\/\/|\/$/g, ''))}</a>` : ''],
+    ])}
+  </div>
+</section>`;
+})() : ''}
+
 <section class="section vision" aria-labelledby="vision-title">
   <div class="wrap">
-    ${label(a.vision_kicker, '05', 'label--gold')}
+    ${label(a.vision_kicker, settings.credit?.name ? '06' : '05', 'label--gold')}
     <h2 class="vision__title" id="vision-title" data-reveal>${rich(a.vision_title)}</h2>
     <p class="vision__text" data-reveal>${esc(a.vision_text)}</p>
   </div>
@@ -758,33 +782,6 @@ ${pageHead(l, { labelText: t.footer.privacy, title: p.title, intro: p.updated, c
       l, url: u(l, 'privacy'), title: p.seo_title, description: p.seo_description, alternates: allLocales('privacy'),
       jsonld: [breadcrumbLD([crumbHome, [t.footer.privacy, u(l, 'privacy')]])], body,
     }), { alternates: allLocales('privacy') });
-  }
-
-  // CREDITS (site design & development)
-  if (settings.credit?.name && t.credits) {
-    const c = t.credits, cr = settings.credit;
-    const crumbs = [crumbHome, [t.nav.credits, u(l, 'credits')]];
-    const rows = [
-      [c.name_label, cr.url ? `<a href="${esc(cr.url)}" target="_blank" rel="noopener">${esc(cr.name)}</a>` : esc(cr.name)],
-      [c.role_label, esc(c.role_value)],
-      [c.scope_label, (c.scope || []).map(esc).join(' · ')],
-    ].filter(([, v]) => v);
-    const body = `
-${pageHead(l, { labelText: t.nav.credits, title: c.title, intro: c.intro, crumbs })}
-<section class="section section--tight">
-  <div class="wrap narrow">
-    <aside class="glance" aria-labelledby="credit-title" data-reveal>
-      <h2 class="glance__title" id="credit-title">${esc(cr.name)}</h2>
-      <p class="glance__summary">${esc(c.summary)}</p>
-      <dl class="glance__list">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    </aside>
-    ${cr.url ? `<p class="mt-lg">${btn(cr.url, c.cta, 'primary', 'target="_blank" rel="noopener"')}</p>` : ''}
-  </div>
-</section>`;
-    emit(u(l, 'credits'), layout({
-      l, url: u(l, 'credits'), title: c.seo_title, description: c.seo_description, alternates: allLocales('credits'), section: 'credits',
-      jsonld: [{ '@type': 'WebPage', url: SITE + u(l, 'credits'), name: c.title, about: { '@type': 'Person', name: cr.name, ...(cr.url ? { url: cr.url } : {}) } }, breadcrumbLD(crumbs)], body,
-    }), { alternates: allLocales('credits') });
   }
 }
 

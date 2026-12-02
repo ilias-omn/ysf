@@ -263,18 +263,23 @@
     "team_kicker": "Équipe",
     "team_title": "Avec qui je travaille",
     "team_text": "Les personnes derrière ce site et ses projets.",
-    "team_youssef_summary": "Entrepreneur basé au Maroc, fondateur d’ABEXEN.",
-    "team_dev_summary": "Développeur web, en charge de la conception, du développement et de la mise en ligne de ce site.",
+    "team_dev_summary": "Ilias Osmani est développeur web. Il a conçu et développé le site de Youssef El Ouardi : design, intégration, version trilingue, espace d’administration, SEO technique et GEO.",
     "team_role_label": "Rôle",
-    "team_dev_role": "Conception & développement web",
+    "team_dev_role": "Développeur web",
     "team_scope_label": "Contributions",
     "team_dev_scope": [
       "Design et intégration",
-      "Site trilingue FR / EN / AR",
       "Espace d’administration",
-      "SEO technique et GEO"
+      "SEO technique et GEO",
+      "Performance et accessibilité"
     ],
-    "team_portfolio_label": "Portfolio"
+    "team_portfolio_label": "Portfolio",
+    "team_with_label": "Collabore avec",
+    "team_project_label": "Projet",
+    "team_langs_label": "Langues du site",
+    "team_langs_value": "Français · English · العربية",
+    "team_tech_label": "Technologies",
+    "team_tech_value": "Node.js · Sveltia CMS · Netlify"
   },
   "notfound": {
     "seo_title": "Page introuvable | Youssef El Ouardi",
