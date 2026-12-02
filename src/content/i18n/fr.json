@@ -26,7 +26,7 @@
     "privacy_text": "Les informations transmises sont traitées par Youssef El Ouardi, responsable du traitement, uniquement pour répondre à votre demande. Une demande Business peut être orientée vers ABEXEN, la société que j’ai fondée, lorsqu’elle est la mieux placée pour la traiter ; cette orientation vous sera indiquée avant tout échange avec son équipe. Aucune donnée n’est vendue ni transmise à des fins publicitaires. Vous disposez de droits d’accès, de rectification et d’opposition (loi 09-08).",
     "error_email": "Adresse email invalide.",
     "budget": "Budget indicatif",
-    "budget_placeholder": "",
+    "budget_placeholder": "Ex. : 20 000 MAD",
     "marketing": "J’accepte de recevoir occasionnellement des publications et actualités par email (facultatif, révocable à tout moment).",
     "sector": "Secteur",
     "message": "Message",
@@ -63,7 +63,7 @@
     "kicker": "Contact",
     "role": "Fonction",
     "need": "Besoin",
-    "seo_title": "Contact | Youssef El Ouardi",
+    "seo_title": "Contact — projet ou partenariat | Youssef El Ouardi",
     "error_required": "Ce champ est obligatoire.",
     "error_rate": "Trop de tentatives. Merci de réessayer plus tard.",
     "sector_other": "Précisez le secteur",
@@ -94,7 +94,8 @@
     "insights": "Analyses & publications",
     "home": "Accueil",
     "menu": "Menu",
-    "skip": "Aller au contenu"
+    "skip": "Aller au contenu",
+    "credits": "Crédits"
   },
   "meta": {
     "lang": "fr",
@@ -248,18 +249,18 @@
     "timeline_title": "Parcours *professionnel*",
     "method_title": "Philosophie & *méthode*",
     "seo_description": "Parcours de Youssef El Ouardi : formation technique en électricité et mécatronique-robotique, marketing numérique, conseil stratégique et fondation d’ABEXEN.",
-    "glance_title": "",
-    "glance_summary": "",
-    "glance_role": "",
-    "glance_founder": "",
-    "glance_location": "",
-    "glance_location_value": "",
-    "glance_expertise": "",
-    "glance_background": "",
-    "glance_background_value": "",
-    "glance_partnership": "",
-    "glance_experience": "",
-    "glance_contact": ""
+    "glance_title": "En bref",
+    "glance_summary": "Youssef El Ouardi est un entrepreneur basé au Maroc, fondateur d’ABEXEN. Il intervient en Growth Engineering, conseil stratégique, architecture marketing, développement commercial et, pour des missions confirmées, analyse UX.",
+    "glance_role": "Rôle",
+    "glance_founder": "Fondateur de",
+    "glance_location": "Basé au",
+    "glance_location_value": "Maroc",
+    "glance_expertise": "Expertises",
+    "glance_background": "Formation",
+    "glance_background_value": "Électricité, mécatronique et robotique",
+    "glance_partnership": "Partenariat stratégique",
+    "glance_experience": "Missions sélectionnées",
+    "glance_contact": "Contact"
   },
   "notfound": {
     "seo_title": "Page introuvable | Youssef El Ouardi",
@@ -299,7 +300,7 @@
     "links": "Liens",
     "filter_all": "Tout",
     "seo_description": "Ventures fondées, partenariats stratégiques et missions sélectionnées de Youssef El Ouardi, fondateur d’ABEXEN.",
-    "interventions": "Interventions"
+    "interventions": "Contributions"
   },
   "expertise_items": [
     {
@@ -335,7 +336,8 @@
     "contact_title": "Contact",
     "privacy": "Confidentialité",
     "legal": "Mentions légales",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "credit": "Conception & développement :"
   },
   "insights": {
     "article_cta_title": "Un projet d’acquisition ou de croissance ?",
@@ -348,7 +350,7 @@
     "empty_articles": "Aucun article publié dans cette catégorie.",
     "empty_all": "Aucune publication pour le moment.",
     "kicker": "Insights",
-    "seo_title": "Insights & Publications | Youssef El Ouardi",
+    "seo_title": "Analyses et publications | Youssef El Ouardi",
     "empty_ebooks": "Aucun e-book n’est publié pour le moment.",
     "title": "Insights & *Publications*",
     "filter_reports": "Rapports stratégiques",
@@ -384,7 +386,7 @@
       "note": "Ce site est mon site personnel. ABEXEN dispose de son propre site.",
       "link": "Visiter abexenagency.com"
     },
-    "seo_title": "Youssef El Ouardi | Entrepreneur & Business Builder",
+    "seo_title": "Youssef El Ouardi | Entrepreneur et fondateur d’ABEXEN",
     "seo_description": "Entrepreneur et fondateur d’ABEXEN au Maroc : Growth Engineering, développement commercial, analyse stratégique et nouveaux projets.",
     "hero": {
       "eyebrow": "Entrepreneur & Business Builder",
@@ -405,5 +407,24 @@
       "title": "Analyses & *publications*",
       "text": "Extraits de la série stratégique « L’ingénierie de l’acquisition » : rentabilité, acquisition et data appliquées au marché marocain."
     }
+  },
+  "credits": {
+    "title": "Conception & développement du site",
+    "intro": "Le site de Youssef El Ouardi a été conçu et développé par Ilias Osmani.",
+    "summary": "Développeur web, en charge de la conception, du développement et de la mise en ligne de ce site.",
+    "name_label": "Nom",
+    "role_label": "Rôle",
+    "role_value": "Conception & développement web",
+    "scope_label": "Travaux réalisés",
+    "scope": [
+      "Design et intégration",
+      "Site trilingue FR / EN / AR",
+      "Espace d’administration du contenu",
+      "SEO technique et GEO",
+      "Performance et accessibilité"
+    ],
+    "cta": "Voir le portfolio d’Ilias Osmani",
+    "seo_title": "Crédits : conception & développement | Youssef El Ouardi",
+    "seo_description": "Crédits du site youssefelouardi.com : conception, développement web, SEO technique et mise en ligne par Ilias Osmani."
   }
 }

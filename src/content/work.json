@@ -7,134 +7,445 @@
       "publish_state": "published",
       "anonymized": false,
       "external_url": "https://www.abexenagency.com/",
-      "logo": "",
-      "permission": "Société fondée par Youssef El Ouardi",
+      "logo": "/assets/uploads/abexen-logo.png",
+      "permission": "Public. Portfolio V1.0 (29/11/2026). Valider les droits sur les éléments visuels avant d'ajouter logo ou images. Logo : symbole abexen.svg fourni + nom « ABEXEN » dans la police du site abexenagency.com (Space Grotesk), version fond clair.",
       "sort": 1,
       "fr": {
-        "role": "Fondateur — Growth Engineering & Digital Transformation",
+        "kicker": "Venture fondée · Transformation digitale",
+        "role": "Fondateur",
         "period": "",
         "status": "Active",
-        "sector": "Croissance & transformation digitale",
-        "summary": "Société fondée par Youssef El Ouardi, dédiée à la croissance et à la transformation digitale des entreprises.",
-        "objective": "Accompagner les entreprises dans leur croissance en reliant stratégie, acquisition, technologie et exécution.",
-        "interventions": ["Growth Engineering et systèmes d’acquisition", "Architecture marketing", "Transformation digitale", "Accompagnement stratégique"],
+        "sector": "Growth Engineering, marketing digital et développement technologique",
+        "summary": "Fondateur d’une entreprise de Growth Engineering et de transformation digitale.",
+        "description": "Fondateur d’ABEXEN, une entreprise dédiée à la transformation digitale et à la conception de systèmes de croissance pour les organisations. Je pilote son positionnement, son développement commercial et ses orientations stratégiques.",
+        "interventions": [
+          "Création et développement de l’entreprise et de son positionnement.",
+          "Définition de l’offre, de la stratégie commerciale et des priorités de croissance.",
+          "Conseil stratégique, développement de relations clients et supervision de projets.",
+          "Coordination des prestations associant acquisition, web, automatisation et analyse."
+        ],
         "deliverables": [],
         "results": []
       },
       "en": {
-        "role": "Founder — Growth Engineering & Digital Transformation",
+        "kicker": "Founded Venture · Digital Transformation",
+        "role": "Founder",
         "period": "",
         "status": "Active",
-        "sector": "Growth & digital transformation",
-        "summary": "Company founded by Youssef El Ouardi, dedicated to business growth and digital transformation.",
-        "objective": "Help companies grow by connecting strategy, acquisition, technology and execution.",
-        "interventions": ["Growth engineering and acquisition systems", "Marketing architecture", "Digital transformation", "Strategic support"],
+        "sector": "Growth engineering, digital marketing and technology development",
+        "summary": "Founder of a growth engineering and digital transformation company.",
+        "description": "Founder of ABEXEN, a company dedicated to digital transformation and to designing growth systems for organisations. I lead its positioning, business development and strategic direction.",
+        "interventions": [
+          "Founding and developing the company and its positioning.",
+          "Defining the offer, commercial strategy and growth priorities.",
+          "Strategic consulting, client relationship development and project supervision.",
+          "Coordinating services that combine acquisition, web, automation and analytics."
+        ],
         "deliverables": [],
         "results": []
       },
       "ar": {
-        "role": "المؤسس — هندسة النمو والتحول الرقمي",
+        "kicker": "شركة مؤسَّسة · التحول الرقمي",
+        "role": "المؤسس",
         "period": "",
         "status": "نشطة",
-        "sector": "النمو والتحول الرقمي",
-        "summary": "شركة أسسها يوسف الوردي، تُعنى بنمو الشركات وتحولها الرقمي.",
-        "objective": "مرافقة الشركات في نموها عبر الربط بين الاستراتيجية والاكتساب والتكنولوجيا والتنفيذ.",
-        "interventions": ["هندسة النمو وأنظمة الاكتساب", "الهندسة التسويقية", "التحول الرقمي", "المرافقة الاستراتيجية"],
+        "sector": "هندسة النمو والتسويق الرقمي والتطوير التكنولوجي",
+        "summary": "مؤسس شركة متخصصة في هندسة النمو والتحول الرقمي.",
+        "description": "مؤسس شركة ABEXEN، المتخصصة في التحول الرقمي وتصميم أنظمة النمو للمؤسسات. أتولى قيادة تموضعها وتطويرها التجاري وتوجهاتها الاستراتيجية.",
+        "interventions": [
+          "إنشاء الشركة وتطويرها وبناء تموضعها.",
+          "تحديد العرض والاستراتيجية التجارية وأولويات النمو.",
+          "الاستشارة الاستراتيجية وتطوير العلاقات مع العملاء والإشراف على المشاريع.",
+          "تنسيق الخدمات التي تجمع بين الاكتساب والويب والأتمتة والتحليل."
+        ],
         "deliverables": [],
         "results": []
       }
     },
     {
-      "slug": "acquisition-offre-formation",
-      "name": "",
-      "category": "selected",
+      "slug": "ibme-board",
+      "name": "IBME Board",
+      "category": "partnerships",
       "publish_state": "published",
-      "anonymized": true,
-      "external_url": "",
-      "logo": "",
-      "permission": "Version anonymisée (cahier des charges §04-5) — à remplacer par la fiche nominative si autorisation obtenue",
+      "anonymized": false,
+      "external_url": "https://www.ibmeboard.com/",
+      "logo": "/assets/uploads/ibme-board-logo.png",
+      "permission": "Public. Portfolio V1.0 (29/11/2026). Aucune part, pourcentage, bénéfice ni détail contractuel. Vérifier les formulations relatives aux certifications et les droits des éléments tiers. Logo officiel récupéré sur ibmeboard.com/logo.png (29/11/2026).",
       "sort": 1,
       "fr": {
-        "title": "Acquisition payante & stratégie d’offre",
-        "role": "Consultant — Paid Ads, stratégie d’offre commerciale, conseil stratégique & UX",
-        "period": "2024 – avril 2025",
-        "status": "Mission terminée",
-        "sector": "Éducation & formation",
-        "summary": "Accompagnement d’un organisme de formation sur l’acquisition payante, la structuration de ses offres et l’expérience utilisateur.",
-        "objective": "Structurer l’acquisition payante et la présentation des offres commerciales d’un organisme de formation.",
-        "interventions": ["Gestion des campagnes publicitaires (Ads) et du budget média", "Structuration et présentation des offres commerciales", "Diagnostic stratégique", "Analyse de l’expérience utilisateur (UX)"],
+        "kicker": "Partenariat stratégique · Go-to-Market",
+        "role": "Partenaire business stratégique",
+        "period": "",
+        "status": "Partenariat accepté ; développement des fonctions commerciales et marketing à venir",
+        "sector": "Évaluation et certification professionnelle privée",
+        "summary": "Partenaire stratégique : entrée sur le marché, positionnement, messages web et développement commercial/marketing à venir.",
+        "description": "Ma collaboration avec IBME Board a commencé par une contribution à la réflexion sur l’entrée sur le marché, le positionnement de l’offre et la manière de communiquer sa proposition de valeur. J’ai également contribué à la préparation du site et à la formulation de ses messages. Cette collaboration a évolué vers un partenariat stratégique.",
+        "interventions": [
+          "Approche Go-to-Market et réflexion sur les marchés et audiences visés.",
+          "Positionnement, proposition de valeur et structuration des messages commerciaux.",
+          "Contribution à la préparation du site et à la clarté de sa communication.",
+          "À venir : participation au développement des fonctions commerciales et marketing, et à la structuration des canaux de développement."
+        ],
         "deliverables": [],
         "results": []
       },
       "en": {
-        "title": "Paid acquisition & offer strategy",
-        "role": "Consultant — Paid ads, commercial offer strategy, strategic consulting & UX",
-        "period": "2024 – April 2025",
-        "status": "Completed",
-        "sector": "Education & training",
-        "summary": "Supported a training organisation on paid acquisition, offer structuring and user experience.",
-        "objective": "Structure the paid acquisition and the presentation of commercial offers for a training organisation.",
-        "interventions": ["Ad campaign and media budget management", "Structuring and presenting commercial offers", "Strategic diagnosis", "User-experience (UX) analysis"],
+        "kicker": "Strategic Partnership · Go-to-Market",
+        "role": "Strategic Business Partner",
+        "period": "",
+        "status": "Partnership agreed; commercial and marketing development to come",
+        "sector": "Private professional assessment and certification",
+        "summary": "Strategic partner focused on market entry, positioning, website messaging, and upcoming commercial and marketing development.",
+        "description": "My collaboration with IBME Board began with a contribution to thinking about market entry, the positioning of the offer and how to communicate its value proposition. I also contributed to preparing the website and shaping its messaging. The collaboration has since evolved into a strategic partnership.",
+        "interventions": [
+          "Go-to-market approach and analysis of target markets and audiences.",
+          "Positioning, value proposition and structuring of commercial messaging.",
+          "Contribution to preparing the website and to the clarity of its communication.",
+          "Upcoming: involvement in developing the commercial and marketing functions and in structuring the growth channels."
+        ],
         "deliverables": [],
         "results": []
       },
       "ar": {
-        "title": "الاكتساب المدفوع واستراتيجية العرض",
-        "role": "مستشار — الإعلانات المدفوعة، واستراتيجية العرض التجاري، والاستشارة الاستراتيجية وتجربة المستخدم",
-        "period": "2024 – أبريل 2025",
-        "status": "مهمة منتهية",
-        "sector": "التعليم والتكوين",
-        "summary": "مرافقة مؤسسة تكوين في مجال الاكتساب المدفوع وهيكلة العروض وتجربة المستخدم.",
-        "objective": "هيكلة الاكتساب المدفوع وطريقة تقديم العروض التجارية لمؤسسة تكوين.",
-        "interventions": ["إدارة الحملات الإعلانية والميزانية الإعلامية", "هيكلة العروض التجارية وتقديمها", "التشخيص الاستراتيجي", "تحليل تجربة المستخدم"],
+        "kicker": "شراكة استراتيجية · دخول السوق",
+        "role": "شريك أعمال استراتيجي",
+        "period": "",
+        "status": "شراكة مُتفق عليها؛ تطوير الوظائف التجارية والتسويقية في المرحلة المقبلة",
+        "sector": "التقييم والاعتماد المهني الخاص",
+        "summary": "شريك استراتيجي ساهم في دخول السوق والتموضع ورسائل الموقع، مع تطوير الوظائف التجارية والتسويقية في المرحلة المقبلة.",
+        "description": "بدأ تعاوني مع IBME Board بالمساهمة في التفكير في دخول السوق، وتموضع العرض، وطريقة التعبير عن قيمته المقترحة. كما ساهمت في إعداد الموقع وصياغة رسائله. وقد تطور هذا التعاون إلى شراكة استراتيجية.",
+        "interventions": [
+          "مقاربة دخول السوق والتفكير في الأسواق والجماهير المستهدفة.",
+          "التموضع والقيمة المقترحة وهيكلة الرسائل التجارية.",
+          "المساهمة في إعداد الموقع ووضوح رسائله.",
+          "في المرحلة المقبلة: المشاركة في تطوير الوظائف التجارية والتسويقية وهيكلة قنوات التطوير."
+        ],
         "deliverables": [],
         "results": []
       }
     },
     {
-      "slug": "ibme-board", "name": "IBME Board", "category": "partnerships", "publish_state": "draft", "anonymized": false,
-      "external_url": "https://www.ibmeboard.com/", "logo": "", "sort": 1,
-      "permission": "Brouillon jusqu’à accord public + validation juridique des allégations",
-      "fr": { "role": "Strategic Business Partner — Market Analysis & Indirect Business Development", "period": "", "status": "Accord de partage des bénéfices, sans equity actuellement", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+      "slug": "abk-invest",
+      "name": "ABK Invest",
+      "category": "selected",
+      "publish_state": "published",
+      "anonymized": false,
+      "external_url": "https://www.abk.ma/",
+      "logo": "/assets/uploads/abk-invest-logo.png",
+      "permission": "Public. Portfolio V1.0 (29/11/2026). Description des contributions uniquement, sans données commerciales confidentielles ; vérifier les droits des éléments tiers.",
+      "sort": 1,
+      "fr": {
+        "kicker": "Mission sélectionnée · Industrie & levage",
+        "role": "Conseil stratégique · Audit marketing · Analyse SWOT · Analyse UX",
+        "period": "",
+        "status": "Expérience professionnelle",
+        "sector": "Équipements de levage et solutions industrielles",
+        "summary": "Conseil stratégique, audit marketing, analyse SWOT et évaluation UX.",
+        "description": "Contribution à la réflexion marketing et commerciale d’ABK Invest au travers d’analyses stratégiques, d’un audit marketing, d’une analyse SWOT et de l’évaluation des supports digitaux.",
+        "interventions": [
+          "Conseil et diagnostic stratégique de l’activité et des actions marketing.",
+          "Analyse SWOT : forces, faiblesses, opportunités et menaces.",
+          "Évaluation de l’expérience utilisateur des supports digitaux et axes d’amélioration.",
+          "Orientations sur l’acquisition et la structuration des actions marketing.",
+          "Collaboration commencée à titre personnel, puis prolongée pour certaines prestations via ABEXEN."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "en": {
+        "kicker": "Selected Work · Industry & Lifting",
+        "role": "Strategic Consulting · Marketing Audit · SWOT Analysis · UX Analysis",
+        "period": "",
+        "status": "Professional experience",
+        "sector": "Lifting equipment and industrial solutions",
+        "summary": "Strategic consulting, marketing audit, SWOT analysis, and UX evaluation.",
+        "description": "Contribution to ABK Invest’s marketing and commercial thinking through strategic analyses, a marketing audit, a SWOT analysis and an evaluation of its digital channels.",
+        "interventions": [
+          "Strategic advice and diagnosis of the business and its marketing actions.",
+          "SWOT analysis: strengths, weaknesses, opportunities and threats.",
+          "User-experience evaluation of the digital channels and areas for improvement.",
+          "Guidance on acquisition and on structuring marketing actions.",
+          "Collaboration started in a personal capacity, then continued through ABEXEN for some services."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "ar": {
+        "kicker": "أعمال مختارة · الصناعة والرفع",
+        "role": "استشارة استراتيجية · تدقيق تسويقي · تحليل SWOT · تحليل تجربة المستخدم",
+        "period": "",
+        "status": "خبرة مهنية",
+        "sector": "معدات الرفع والحلول الصناعية",
+        "summary": "استشارة استراتيجية وتدقيق تسويقي وتحليل SWOT وتقييم تجربة المستخدم.",
+        "description": "المساهمة في التفكير التسويقي والتجاري لشركة ABK Invest من خلال تحليلات استراتيجية، وتدقيق تسويقي، وتحليل SWOT، وتقييم الوسائط الرقمية.",
+        "interventions": [
+          "الاستشارة والتشخيص الاستراتيجي للنشاط وللإجراءات التسويقية.",
+          "تحليل SWOT: نقاط القوة والضعف والفرص والتهديدات.",
+          "تقييم تجربة المستخدم في الوسائط الرقمية ومحاور التحسين.",
+          "توجيهات حول الاكتساب وهيكلة الإجراءات التسويقية.",
+          "بدأ التعاون بصفة شخصية، ثم استمر في بعض الخدمات عبر ABEXEN."
+        ],
+        "deliverables": [],
+        "results": []
+      }
     },
     {
-      "slug": "abk-invest", "name": "ABK Invest", "category": "selected", "publish_state": "draft", "anonymized": false,
-      "external_url": "https://www.abk.ma/", "logo": "", "sort": 2,
-      "permission": "Brouillon / anonymisation — préciser mission personnelle puis travail ABEXEN",
-      "fr": { "role": "Consulting, Strategic Audit & UX Evaluation", "period": "", "status": "", "sector": "", "summary": "", "objective": "", "interventions": ["Diagnostic stratégique", "Conseil", "Évaluation de l’expérience utilisateur", "Marketing / growth selon missions attestées"], "deliverables": [], "results": [] }
+      "slug": "german-plus",
+      "name": "German Plus",
+      "category": "selected",
+      "publish_state": "published",
+      "anonymized": false,
+      "external_url": "https://germanplus.org/",
+      "logo": "/assets/uploads/german-plus-logo.png",
+      "permission": "Public. Portfolio V1.0 (29/11/2026). Ne pas annoncer de reprise non confirmée ; aucune revendication de développement intégral du site ni de production de tous les contenus ; vérifier les droits des éléments tiers.",
+      "sort": 2,
+      "fr": {
+        "kicker": "Mission sélectionnée · Éducation",
+        "role": "Stratégie digitale · Site web & UX/UI · Gestion de campagnes · Idéation de contenu",
+        "period": "",
+        "status": "Collaboration 2024 – avril 2025",
+        "sector": "Formation linguistique",
+        "summary": "Contribution au site web et à l’UX/UI, suivi des campagnes et idées de contenus organiques.",
+        "description": "Accompagnement digital et stratégique de German Plus, avec une contribution particulière à l’évolution du site web, de son interface et de l’expérience utilisateur, ainsi qu’à la cohérence des campagnes et des contenus organiques.",
+        "interventions": [
+          "Contribution au développement et à l’évolution du site web et à l’analyse UX/UI.",
+          "Suivi et accompagnement des campagnes publicitaires et marketing.",
+          "Proposition d’idées et orientations éditoriales pour les contenus organiques.",
+          "Analyse de la présentation des offres commerciales et recommandations stratégiques."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "en": {
+        "kicker": "Selected Work · Education",
+        "role": "Digital Strategy · Website & UX/UI · Campaign Management · Content Ideation",
+        "period": "",
+        "status": "Collaboration 2024 – April 2025",
+        "sector": "Language training",
+        "summary": "Contributions to the website and UX/UI, campaign oversight, and organic content ideas.",
+        "description": "Digital and strategic support for German Plus, with a particular contribution to the evolution of the website, its interface and user experience, and to the consistency of campaigns and organic content.",
+        "interventions": [
+          "Contribution to developing and evolving the website, and UX/UI analysis.",
+          "Monitoring and support of advertising and marketing campaigns.",
+          "Ideas and editorial direction for organic content.",
+          "Analysis of how the commercial offers are presented, with strategic recommendations."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "ar": {
+        "kicker": "أعمال مختارة · التعليم",
+        "role": "الاستراتيجية الرقمية · الموقع وتجربة المستخدم والواجهة · إدارة الحملات · أفكار المحتوى",
+        "period": "",
+        "status": "تعاون 2024 – أبريل 2025",
+        "sector": "التكوين اللغوي",
+        "summary": "المساهمة في تطوير الموقع وتجربة المستخدم ومواكبة الحملات وأفكار المحتوى العضوي.",
+        "description": "مواكبة رقمية واستراتيجية لمؤسسة German Plus، مع مساهمة خاصة في تطوير الموقع وواجهته وتجربة المستخدم، وكذلك في انسجام الحملات والمحتوى العضوي.",
+        "interventions": [
+          "المساهمة في تطوير الموقع وتحسينه وتحليل تجربة المستخدم والواجهة.",
+          "متابعة الحملات الإعلانية والتسويقية ومواكبتها.",
+          "اقتراح أفكار وتوجهات تحريرية للمحتوى العضوي.",
+          "تحليل طريقة تقديم العروض التجارية وتقديم توصيات استراتيجية."
+        ],
+        "deliverables": [],
+        "results": []
+      }
     },
     {
-      "slug": "german-plus", "name": "German Plus", "category": "selected", "publish_state": "draft", "anonymized": false,
-      "external_url": "https://germanplus.org/", "logo": "", "sort": 3,
-      "permission": "Brouillon / autorisation — remplace la fiche anonymisée une fois publiée",
-      "fr": { "role": "Paid Ads, Commercial Offer Strategy, Strategic Consulting & UX Analysis", "period": "2024 – avril 2025", "status": "Mission terminée", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+      "slug": "indusprocess",
+      "name": "INDUSPROCESS",
+      "category": "selected",
+      "publish_state": "published",
+      "anonymized": false,
+      "external_url": "https://indusproces.com/",
+      "logo": "/assets/uploads/indusprocess-logo.png",
+      "permission": "Public. Portfolio V1.0 (29/11/2026). URL vérifiée (200). Ne pas divulguer de contenu confidentiel ; vérifier les droits des éléments tiers. Logo : wordmark officiel (variante fond clair) capturé depuis indusproces.com le 29/11/2026, le site n’ayant pas de fichier logo.",
+      "sort": 3,
+      "fr": {
+        "kicker": "Mission sélectionnée · Industrie B2B",
+        "role": "Conseil stratégique · Positionnement marché · Communication industrielle · Gestion de projet web",
+        "period": "",
+        "status": "Expérience professionnelle",
+        "sector": "Solutions industrielles : eau, vapeur et procédés",
+        "summary": "Stratégie, positionnement, communication industrielle et pilotage du site avec ABEXEN.",
+        "description": "Accompagnement stratégique et digital d’INDUSPROCESS : réflexion sur la vision et les priorités de l’entreprise, différenciation commerciale, traduction des informations techniques pour les décideurs et pilotage du projet de site web en collaboration avec ABEXEN.",
+        "interventions": [
+          "Analyse stratégique tenant compte des activités, ressources, contraintes et risques.",
+          "Définition des axes de positionnement et de la proposition de valeur.",
+          "Structuration d’une communication industrielle et technique claire pour les publics B2B.",
+          "Responsabilité du projet de site : orientation, organisation des contenus et coordination de sa réalisation avec ABEXEN.",
+          "Utilisation des outils numériques et de l’IA comme supports d’analyse ; responsabilité de la pertinence des recommandations conservée."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "en": {
+        "kicker": "Selected Work · Industrial B2B",
+        "role": "Strategic Consulting · Market Positioning · Industrial Communication · Website Project Management",
+        "period": "",
+        "status": "Professional experience",
+        "sector": "Industrial solutions: water, steam and processes",
+        "summary": "Strategy, positioning, industrial communications, and website project leadership with ABEXEN.",
+        "description": "Strategic and digital support for INDUSPROCESS: reflection on the company’s vision and priorities, commercial differentiation, translating technical information for decision-makers, and leading the website project in collaboration with ABEXEN.",
+        "interventions": [
+          "Strategic analysis taking into account activities, resources, constraints and risks.",
+          "Definition of positioning priorities and the value proposition.",
+          "Structuring clear industrial and technical communication for B2B audiences.",
+          "Responsibility for the website project: direction, content organisation and coordination of its delivery with ABEXEN.",
+          "Use of digital tools and AI to support analysis, while retaining responsibility for the relevance of the recommendations."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "ar": {
+        "kicker": "أعمال مختارة · الصناعة بين الشركات",
+        "role": "استشارة استراتيجية · التموضع في السوق · التواصل الصناعي · إدارة مشروع الموقع",
+        "period": "",
+        "status": "خبرة مهنية",
+        "sector": "حلول صناعية: الماء والبخار والعمليات",
+        "summary": "استراتيجية وتموضع وتواصل صناعي وإشراف على مشروع الموقع بالتعاون مع ABEXEN.",
+        "description": "مواكبة استراتيجية ورقمية لشركة INDUSPROCESS: التفكير في رؤية الشركة وأولوياتها، والتميز التجاري، وتبسيط المعلومات التقنية لصناع القرار، وقيادة مشروع الموقع بالتعاون مع ABEXEN.",
+        "interventions": [
+          "تحليل استراتيجي يأخذ بعين الاعتبار الأنشطة والموارد والقيود والمخاطر.",
+          "تحديد محاور التموضع والقيمة المقترحة.",
+          "هيكلة تواصل صناعي وتقني واضح موجه للجمهور المهني.",
+          "مسؤولية مشروع الموقع: التوجيه وتنظيم المحتوى وتنسيق إنجازه مع ABEXEN.",
+          "استخدام الأدوات الرقمية والذكاء الاصطناعي كوسائل مساعدة في التحليل، مع الاحتفاظ بالمسؤولية عن وجاهة التوصيات."
+        ],
+        "deliverables": [],
+        "results": []
+      }
     },
     {
-      "slug": "global-home-stay", "name": "Global Home Stay", "category": "selected", "publish_state": "draft", "anonymized": false,
-      "external_url": "https://homestayofficial.com/", "logo": "", "sort": 4,
-      "permission": "Brouillon / autorisation — ne pas affirmer UX sans preuve",
-      "fr": { "role": "Consulting et interventions digitales", "period": "", "status": "", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+      "slug": "global-home-stay",
+      "name": "Global Home Stay",
+      "category": "selected",
+      "publish_state": "published",
+      "anonymized": false,
+      "external_url": "https://homestayofficial.com/",
+      "logo": "/assets/uploads/global-home-stay-logo.png",
+      "permission": "Public. Portfolio V1.0 (29/11/2026). Distinguer supervision personnelle et exécution ABEXEN ; vérifier les droits des éléments tiers.",
+      "sort": 4,
+      "fr": {
+        "kicker": "Mission sélectionnée · Hôtellerie",
+        "role": "Conseil stratégique · Stratégie digitale · Gestion de projet · Direction marketing",
+        "period": "",
+        "status": "Expérience professionnelle",
+        "sector": "Hébergement meublé et gestion locative",
+        "summary": "Direction stratégique digitale et suivi des projets exécutés par ABEXEN.",
+        "description": "Accompagnement stratégique de Global Home Stay et supervision de ses initiatives digitales. J’ai principalement contribué aux orientations marketing, à la priorisation des besoins et au suivi des projets, tandis qu’ABEXEN assurait leur réalisation opérationnelle. Des interventions directes ponctuelles ont été réalisées lorsque nécessaire.",
+        "interventions": [
+          "Analyse des besoins commerciaux et des priorités digitales.",
+          "Orientation stratégique du site, de la présentation des hébergements et des parcours de contact/réservation.",
+          "Encadrement des orientations de communication, de contenu et d’acquisition.",
+          "Suivi, coordination et priorisation des projets exécutés par ABEXEN."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "en": {
+        "kicker": "Selected Work · Hospitality",
+        "role": "Strategic Consulting · Digital Strategy · Project Management · Marketing Direction",
+        "period": "",
+        "status": "Professional experience",
+        "sector": "Furnished accommodation and rental management",
+        "summary": "Digital strategic direction and oversight of projects delivered by ABEXEN.",
+        "description": "Strategic support for Global Home Stay and supervision of its digital initiatives. I mainly contributed to the marketing direction, the prioritisation of needs and project follow-up, while ABEXEN handled operational delivery. Occasional direct interventions were made when needed.",
+        "interventions": [
+          "Analysis of commercial needs and digital priorities.",
+          "Strategic direction for the website, the presentation of the accommodation and the contact/booking journeys.",
+          "Guidance on communication, content and acquisition.",
+          "Follow-up, coordination and prioritisation of projects delivered by ABEXEN."
+        ],
+        "deliverables": [],
+        "results": []
+      },
+      "ar": {
+        "kicker": "أعمال مختارة · الضيافة",
+        "role": "استشارة استراتيجية · استراتيجية رقمية · إدارة المشاريع · التوجيه التسويقي",
+        "period": "",
+        "status": "خبرة مهنية",
+        "sector": "الإيواء المفروش وإدارة الإيجار",
+        "summary": "توجيه استراتيجي رقمي ومتابعة المشاريع التي تولت ABEXEN تنفيذها.",
+        "description": "مواكبة استراتيجية لـ Global Home Stay والإشراف على مبادراتها الرقمية. ساهمت أساسًا في التوجهات التسويقية وترتيب أولويات الاحتياجات ومتابعة المشاريع، بينما تولت ABEXEN التنفيذ العملي. وقد تمت تدخلات مباشرة عند الحاجة.",
+        "interventions": [
+          "تحليل الاحتياجات التجارية والأولويات الرقمية.",
+          "التوجيه الاستراتيجي للموقع وطريقة عرض أماكن الإيواء ومسارات التواصل والحجز.",
+          "تأطير توجهات التواصل والمحتوى والاكتساب.",
+          "متابعة وتنسيق وترتيب أولويات المشاريع التي نفذتها ABEXEN."
+        ],
+        "deliverables": [],
+        "results": []
+      }
     },
     {
-      "slug": "indusprocess", "name": "INDUSPROCESS", "category": "selected", "publish_state": "draft", "anonymized": false,
-      "external_url": "https://indusproces.com/", "logo": "", "sort": 5,
-      "permission": "Brouillon / autorisation — vérifier l’URL ; distinguer prestation personnelle et ABEXEN",
-      "fr": { "role": "Consulting / développement digital", "period": "", "status": "", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+      "slug": "ecommerce-electromenager",
+      "name": "E-commerce électroménager",
+      "category": "future",
+      "publish_state": "draft",
+      "anonymized": false,
+      "external_url": "",
+      "logo": "",
+      "sort": 1,
+      "permission": "Future venture : brouillon uniquement, jamais publié sans annonce validée. Aucune participation financière ni pourcentage.",
+      "fr": {
+        "kicker": "Future Venture",
+        "role": "",
+        "period": "",
+        "status": "Draft",
+        "sector": "",
+        "summary": "Concept de vente en ligne sans stock préalable envisagé.",
+        "description": "",
+        "interventions": [],
+        "deliverables": [],
+        "results": []
+      }
     },
     {
-      "slug": "ecommerce-electromenager", "name": "E-commerce électroménager", "category": "ventures", "publish_state": "draft", "anonymized": false,
-      "external_url": "", "logo": "", "sort": 2, "permission": "Future venture — brouillon",
-      "fr": { "role": "", "period": "", "status": "Future venture : vente sans stock prévue", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+      "slug": "climatisation-systemes-eau",
+      "name": "Climatisation & systèmes d’eau",
+      "category": "future",
+      "publish_state": "draft",
+      "anonymized": false,
+      "external_url": "",
+      "logo": "",
+      "sort": 2,
+      "permission": "Future venture : brouillon uniquement, jamais publié sans annonce validée. Aucune participation financière ni pourcentage.",
+      "fr": {
+        "kicker": "Future Venture",
+        "role": "",
+        "period": "",
+        "status": "Draft",
+        "sector": "",
+        "summary": "Projet de solutions/équipements techniques en préparation ; lancement non confirmé.",
+        "description": "",
+        "interventions": [],
+        "deliverables": [],
+        "results": []
+      }
     },
     {
-      "slug": "climatisation-systemes-eau", "name": "Climatisation & systèmes d’eau", "category": "ventures", "publish_state": "draft", "anonymized": false,
-      "external_url": "", "logo": "", "sort": 3, "permission": "Brouillon jusqu’à annonce autorisée",
-      "fr": { "role": "", "period": "", "status": "Venture in development (si construction réelle confirmée)", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
-    },
-    {
-      "slug": "immobilier-vente-location", "name": "Immobilier vente & location", "category": "ventures", "publish_state": "draft", "anonymized": false,
-      "external_url": "", "logo": "", "sort": 4, "permission": "Brouillon — participation à 50 % envisagée, non acquise",
-      "fr": { "role": "", "period": "", "status": "Projet en structuration : collecte de données + infrastructure digitale", "sector": "", "summary": "", "objective": "", "interventions": [], "deliverables": [], "results": [] }
+      "slug": "intermediation-immobiliere",
+      "name": "Intermédiation immobilière",
+      "category": "future",
+      "publish_state": "draft",
+      "anonymized": false,
+      "external_url": "",
+      "logo": "",
+      "sort": 3,
+      "permission": "Future venture : brouillon uniquement, jamais publié sans annonce validée. Aucune participation financière ni pourcentage.",
+      "fr": {
+        "kicker": "Future Venture",
+        "role": "",
+        "period": "",
+        "status": "Draft",
+        "sector": "",
+        "summary": "Projet en structuration, vente et location ; collecte de données et infrastructure digitale.",
+        "description": "",
+        "interventions": [],
+        "deliverables": [],
+        "results": []
+      }
     }
   ]
 }

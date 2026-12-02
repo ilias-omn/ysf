@@ -1,6 +1,7 @@
 {
   "site_url": "https://youssefelouardi.com",
-  "header_label": "ABEXEN",
+  "admin_mode": "github",
+  "header_label": "YOUSSEF EL OUARDI",
   "wordmark": "YOUSSEF EL OUARDI",
   "signature": "Entrepreneur & Business Builder",
   "slogan": "Building Businesses. Creating Value.",
@@ -16,5 +17,9 @@
   "analytics": {
     "ga4_id": "",
     "note": "Laisser vide tant que le bandeau de consentement n'est pas validé. Aucune donnée nominative ne doit être envoyée."
+  },
+  "credit": {
+    "name": "Ilias Osmani",
+    "url": "https://iliasporfolio.netlify.app/"
   }
 }

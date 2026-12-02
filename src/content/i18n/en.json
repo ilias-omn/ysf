@@ -16,7 +16,8 @@
     "close": "Close",
     "skip": "Skip to content",
     "lang_label": "Choose language",
-    "primary_label": "Main navigation"
+    "primary_label": "Main navigation",
+    "credits": "Credits"
   },
   "cta": {
     "journey": "Explore my journey",
@@ -60,7 +61,7 @@
     "consent_refuse": "Decline"
   },
   "home": {
-    "seo_title": "Youssef El Ouardi | Entrepreneur & Business Builder",
+    "seo_title": "Youssef El Ouardi | Entrepreneur and Founder of ABEXEN",
     "seo_description": "Entrepreneur and founder of ABEXEN in Morocco: growth engineering, business development, strategic analysis and new ventures.",
     "hero": {
       "eyebrow": "Entrepreneur & Business Builder",
@@ -202,7 +203,19 @@
     "tools_note": "Tools I use in my work. All trademarks belong to their respective owners; listing them does not imply an official partnership.",
     "vision_kicker": "Vision",
     "vision_title": "Building *sustainable* businesses.",
-    "vision_text": "Connecting analysis, technology and execution to create value that lasts, and building collaborations on verifiable results rather than promises."
+    "vision_text": "Connecting analysis, technology and execution to create value that lasts, and building collaborations on verifiable results rather than promises.",
+    "glance_title": "At a glance",
+    "glance_summary": "Youssef El Ouardi is a Morocco-based entrepreneur and the founder of ABEXEN. He works on growth engineering, strategic consulting, marketing architecture, business development and, for confirmed engagements, UX analysis.",
+    "glance_role": "Role",
+    "glance_founder": "Founder of",
+    "glance_location": "Based in",
+    "glance_location_value": "Morocco",
+    "glance_expertise": "Expertise",
+    "glance_background": "Training",
+    "glance_background_value": "Electrical engineering, mechatronics and robotics",
+    "glance_partnership": "Strategic partnership",
+    "glance_experience": "Selected engagements",
+    "glance_contact": "Contact"
   },
   "work": {
     "seo_title": "Work | Youssef El Ouardi",
@@ -210,7 +223,7 @@
     "kicker": "Work",
     "title": "Selected *work*",
     "intro": "Each entry states the exact role, period and status. Projects in preparation and engagements without publication approval are not shown.",
-    "cat_ventures": "Owned Ventures",
+    "cat_ventures": "Founded Ventures",
     "cat_partnerships": "Strategic Partnerships",
     "cat_selected": "Selected Work & Experience",
     "empty_ventures": "No venture published yet.",
@@ -219,7 +232,7 @@
     "filter_label": "Filter by category",
     "filter_all": "All",
     "objective": "Objective",
-    "interventions": "Scope of work",
+    "interventions": "Contributions",
     "deliverables": "Deliverables",
     "links": "Links",
     "details": "View details",
@@ -244,7 +257,7 @@
     "article_cta_text": "Tell me about your context in a few lines."
   },
   "contact": {
-    "seo_title": "Contact | Youssef El Ouardi",
+    "seo_title": "Contact — Project or Partnership | Youssef El Ouardi",
     "seo_description": "Contact Youssef El Ouardi about a growth project, a strategic audit or a partnership proposal.",
     "kicker": "Contact",
     "title": "Let’s discuss a project or a *partnership*",
@@ -268,6 +281,7 @@
     "message": "Message",
     "message_hint": "Context, goals, timing — a few lines are enough.",
     "budget": "Indicative budget",
+    "budget_placeholder": "e.g. 20,000 MAD",
     "deadline": "Timeline",
     "optional": "optional",
     "select": "Select…",
@@ -385,12 +399,32 @@
     "contact_title": "Contact",
     "privacy": "Privacy",
     "legal": "Legal notice",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "credit": "Design & development:"
   },
   "notfound": {
     "seo_title": "Page not found | Youssef El Ouardi",
     "title": "Page not found",
     "text": "This page does not exist or has been moved.",
     "home": "Back to home"
+  },
+  "credits": {
+    "title": "Website design & development",
+    "intro": "Youssef El Ouardi’s website was designed and developed by Ilias Osmani.",
+    "summary": "Web developer responsible for the design, development and launch of this website.",
+    "name_label": "Name",
+    "role_label": "Role",
+    "role_value": "Web design & development",
+    "scope_label": "Work delivered",
+    "scope": [
+      "Design and front-end build",
+      "Trilingual site FR / EN / AR",
+      "Content admin area",
+      "Technical SEO and GEO",
+      "Performance and accessibility"
+    ],
+    "cta": "View Ilias Osmani’s portfolio",
+    "seo_title": "Credits: Design & Development | Youssef El Ouardi",
+    "seo_description": "Credits for youssefelouardi.com: design, web development, technical SEO and launch by Ilias Osmani."
   }
 }

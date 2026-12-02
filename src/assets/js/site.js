@@ -16,6 +16,9 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-event]');
     if (a) track(a.dataset.event, { label: a.dataset.label || a.hostname || '' });
+    // Business / partnership CTA clicks (links to the contact page with ?type=…)
+    const cta = e.target.closest('a[href*="contact/?type="]');
+    if (cta) track('cta_click', { cta_type: new URL(cta.href, location.href).searchParams.get('type') || '' });
   });
 
   $$('[data-year]').forEach((n) => { n.textContent = String(new Date().getFullYear()); });
@@ -87,11 +90,12 @@
     lastY = y;
 
     parallax.forEach((img) => {
-      const box = img.parentElement.parentElement.getBoundingClientRect();
+      const wrap = img.closest('.reveal-img') || img.parentElement;
+      const box = wrap.parentElement.getBoundingClientRect();
       if (box.bottom < 0 || box.top > vh) return;
       const speed = parseFloat(img.dataset.parallax) || 0.08;
       const offset = (box.top + box.height / 2 - vh / 2) * -speed;
-      img.parentElement.style.setProperty('--py', `${offset.toFixed(1)}px`);
+      wrap.style.setProperty('--py', `${offset.toFixed(1)}px`);
     });
 
     words.forEach((el) => {
@@ -266,11 +270,16 @@
       submit.setAttribute('aria-busy', 'true');
       lab.textContent = form.dataset.msgSending;
       try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' });
-        const data = await res.json().catch(() => ({}));
+        // Netlify Forms (site hosted on Netlify) expects url-encoded data and answers 200; contact.php (Hostinger) answers JSON.
+        const netlify = form.hasAttribute('data-netlify') || !!form.elements['form-name'];
+        const res = netlify
+          ? await fetch(form.getAttribute('action'), { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'same-origin' })
+          : await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' });
+        const data = netlify ? { ok: res.ok } : await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           const type = (radios.find((r) => r.checked) || {}).value;
-          track('form_submitted', { form_type: type });
+          // Fired once, only after a confirmed success, with no personal data (audit T14)
+          track('generate_lead', { form_type: type });
           if (type === 'partnership') track('partner_lead');
           showSuccess();
           window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });

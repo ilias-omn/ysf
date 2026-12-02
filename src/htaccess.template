@@ -6,6 +6,11 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Racine en http:// ou www. -> directement https://youssefelouardi.com/fr/ (une seule redirection)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^$ https://youssefelouardi.com/fr/ [R=301,L]
+
 # HTTPS + domaine sans www
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
