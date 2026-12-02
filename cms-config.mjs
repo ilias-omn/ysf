@@ -38,27 +38,32 @@ const strList = (name, label, item, widget = 'string') => ({ name, label, widget
 
 const workLocale = (code, label) => ({ name: code, label, widget: 'object', collapsed: true, required: false, fields: [
   { name: 'title', label: 'Titre (si différent du nom / fiche anonymisée)', widget: 'string', required: false },
+  { name: 'kicker', label: 'Surtitre (ex. Selected Work · Education)', widget: 'string', required: false },
   { name: 'role', label: 'Rôle exact', widget: 'string', required: false },
   { name: 'period', label: 'Période', widget: 'string', required: false },
   { name: 'status', label: 'Statut affiché', widget: 'string', required: false },
   { name: 'sector', label: 'Secteur', widget: 'string', required: false },
   { name: 'summary', label: 'Résumé', widget: 'text', required: false },
+  { name: 'description', label: 'Description (fiche détaillée)', widget: 'text', required: false },
   { name: 'objective', label: 'Objectif', widget: 'text', required: false },
-  strList('interventions', 'Interventions', 'Intervention'),
+  strList('interventions', 'Contributions', 'Contribution'),
   strList('deliverables', 'Livrables', 'Livrable'),
   strList('results', 'Résultats vérifiables (uniquement attestés)', 'Résultat'),
 ] });
 
-export function buildCmsConfig({ T }) {
+export function buildCmsConfig({ T, settings = {} }) {
+  // admin_mode "demo": no login, content pre-loaded, edits stay in the visitor's browser (nothing reaches the site).
+  // admin_mode "github": real saving to the GitHub repository (access token sign-in).
+  const demo = settings.admin_mode === 'demo';
   return {
-    backend: {
+    backend: demo ? { name: 'test-repo' } : {
       name: 'github',
-      repo: 'OWNER/REPO',            // à remplacer : dépôt GitHub du propriétaire
+      repo: 'ilias-omn/ysf',          // dépôt GitHub (à transférer au compte du propriétaire avant la livraison)
       branch: 'main',
-      base_url: 'https://OAUTH-PROXY', // à remplacer : proxy OAuth gratuit (voir docs/manuel-administration.md)
+      // Connexion : « Se connecter avec un jeton d'accès » (jeton GitHub, voir docs/manuel-administration.md §1).
+      // En local : « Travailler avec un dépôt local » (Chrome/Edge), sans serveur.
     },
-    local_backend: true,
-    publish_mode: 'editorial_workflow',
+    // Brouillons : champ « État » (Brouillon / À traduire / Publié) sur chaque contenu.
     locale: 'fr',
     site_url: 'https://youssefelouardi.com',
     display_url: 'https://youssefelouardi.com',
@@ -126,7 +131,7 @@ export function buildCmsConfig({ T }) {
               SLUG,
               { name: 'name', label: 'Nom (vide si anonymisé)', widget: 'string', required: false },
               { name: 'category', label: 'Catégorie', widget: 'select', options: [
-                { label: 'Owned Ventures', value: 'ventures' }, { label: 'Strategic Partnerships', value: 'partnerships' }, { label: 'Selected Work & Experience', value: 'selected' }] },
+                { label: 'Founded Ventures', value: 'ventures' }, { label: 'Strategic Partnerships', value: 'partnerships' }, { label: 'Selected Work & Experience', value: 'selected' }, { label: 'Future Ventures (jamais publié)', value: 'future' }] },
               { name: 'publish_state', label: 'Publication', widget: 'select', default: 'draft', options: [
                 { label: 'Brouillon (invisible)', value: 'draft' }, { label: 'Publié', value: 'published' }] },
               { name: 'anonymized', label: 'Fiche anonymisée', widget: 'boolean', default: false },
@@ -158,7 +163,9 @@ export function buildCmsConfig({ T }) {
           ] },
           { name: 'settings', label: 'Réglages du site', file: 'src/content/settings.json', format: 'json', fields: [
             { name: 'site_url', label: 'URL du site', widget: 'string' },
-            { name: 'header_label', label: 'Nom affiché dans la barre de navigation', widget: 'string', hint: 'Actuellement ABEXEN. Le cahier des charges prévoit le wordmark YOUSSEF EL OUARDI.' },
+            { name: 'admin_mode', label: 'Mode de l’administration', widget: 'select', options: [{ label: 'Démo (sans connexion, rien n’est enregistré sur le site)', value: 'demo' }, { label: 'GitHub (enregistrement réel, jeton d’accès)', value: 'github' }], hint: 'Réglage développeur.' },
+            { name: 'credit', label: 'Crédit du site (pied de page)', widget: 'object', required: false, fields: [{ name: 'name', label: 'Nom', widget: 'string', required: false, hint: 'Vide = aucun crédit affiché.' }, { name: 'url', label: 'Lien (portfolio)', widget: 'string', required: false }] },
+            { name: 'header_label', label: 'Nom affiché dans la barre de navigation', widget: 'string', required: false, hint: 'Vide = aucun nom affiché. Le cahier des charges prévoit le wordmark YOUSSEF EL OUARDI.' },
             { name: 'wordmark', label: 'Wordmark', widget: 'string' },
             { name: 'signature', label: 'Signature', widget: 'string' },
             { name: 'slogan', label: 'Slogan', widget: 'string' },

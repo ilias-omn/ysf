@@ -1,8 +1,15 @@
-# Netlify (preview / pre-production). Production hosting per the brief is Hostinger (see README).
-# Pre-production build: noindex everywhere + robots Disallow, as required by the cahier des charges §11.
+# Netlify — PRODUCTION build for https://youssefelouardi.com (indexable).
+# Do NOT use "build:preprod" here: it adds noindex + "Disallow: /" and blocks Google (audit SEO/GEO V2, T02/T03).
+# A pre-production copy, if needed, must live on another URL (e.g. a Netlify deploy preview) with build:preprod.
 [build]
-  command = "npm ci && npm run build:preprod"
+  command = "npm ci && npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Deploy previews / branch deploys stay out of Google
+[context.deploy-preview]
+  command = "npm ci && npm run build:preprod"
+[context.branch-deploy]
+  command = "npm ci && npm run build:preprod"

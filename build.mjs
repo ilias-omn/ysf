@@ -7,6 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import { optimizeImages } from './scripts/images.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
@@ -14,12 +15,37 @@ const OUT = path.join(ROOT, 'dist');
 const PREVIEW = process.env.PREVIEW === '1' || process.argv.includes('--preview');
 const NOINDEX = process.env.NOINDEX === '1' || process.argv.includes('--noindex') || PREVIEW;
 const LOCALES = ['fr', 'en', 'ar'];
+// Netlify sets NETLIFY=true during its builds: the contact form then uses Netlify Forms (PHP does not run on Netlify).
+const ON_NETLIFY = process.env.NETLIFY === 'true' || process.argv.includes('--netlify');
 const LANG_SHORT = { fr: 'FR', en: 'EN', ar: 'AR' };
 
 // ---------- data ----------
 const readJSON = (p) => JSON.parse(fs.readFileSync(path.join(SRC, p), 'utf8'));
+// Responsive WebP variants for every JPEG/PNG (no-op when "sharp" is not installed)
+await optimizeImages([path.join(SRC, 'assets/img'), path.join(SRC, 'assets/uploads')]);
 const settings = readJSON('content/settings.json');
-const SITE = (process.env.SITE_URL || settings.site_url).replace(/\/$/, '');
+// BASE_PATH: sub-folder when the site is not at the domain root (e.g. GitHub Pages: /ysf). Empty on the real domain.
+const BASE = (process.env.BASE_PATH || (process.argv.find((a) => a.startsWith('--base=')) || '').slice(7)).replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || settings.site_url).replace(/\/$/, '') + BASE;
+const rebase = (html) => BASE ? html
+  .replace(/(\s(?:href|src|action))="\/(?!\/)/g, `$1="${BASE}/`)
+  .replace(/url=\/(?!\/)/g, `url=${BASE}/`)
+  .replace(/srcset="([^"]+)"/g, (_, v) => `srcset="${v.split(/,\s*/).map((x) => (/^\/(?!\/)/.test(x) ? BASE + x : x)).join(', ')}"`) : html;
+
+// Responsive WebP <picture> when variants exist (scripts/images.mjs), plain <img> otherwise
+const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const picture = (src, attrs, sizes) => {
+  const img = `<img src="${src}" ${attrs}>`;
+  const m = String(src).match(/^(\/assets\/(?:img|uploads)\/)(.+)\.(jpe?g|png)$/i);
+  if (!m) return img;
+  const dir = path.join(SRC, m[1].slice(1));
+  const re = new RegExp(`^${reEscape(m[2])}-(\\d+)\\.webp$`);
+  const variants = fs.existsSync(dir)
+    ? fs.readdirSync(dir).map((f) => [f, f.match(re)]).filter(([, x]) => x).map(([f, x]) => [f, +x[1]]).sort((a, b) => a[1] - b[1])
+    : [];
+  if (!variants.length) return img;
+  return `<picture><source type="image/webp" srcset="${variants.map(([f, w]) => `${m[1]}${f} ${w}w`).join(', ')}" sizes="${sizes}">${img}</picture>`;
+};
 const T = Object.fromEntries(LOCALES.map((l) => [l, readJSON(`content/i18n/${l}.json`)]));
 const isLive = (state) => PREVIEW || state === 'published';
 const readFolder = (dir) => {
@@ -34,7 +60,7 @@ const articles = readFolder('articles');
 const reports = readFolder('reports');
 const ebooks = readFolder('ebooks');
 const work = readJSON('content/work.json').items
-  .filter((w) => isLive(w.publish_state))
+  .filter((w) => isLive(w.publish_state) && w.category !== 'future')   // future ventures are CMS-only, never published
   .sort((a, b) => (a.sort ?? 99) - (b.sort ?? 99));
 const tools = readJSON('content/tools.json').groups.sort((a, b) => a.sort - b.sort);
 const redirects = readJSON('content/redirects.json').rules;
@@ -48,6 +74,9 @@ const fmtDate = (l, iso) => iso ? new Intl.DateTimeFormat(T[l].common.date_forma
 const fmtShort = (l, iso) => iso ? new Intl.DateTimeFormat(T[l].common.date_format_locale, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(String(iso).slice(0, 10) + 'T12:00:00Z')) : '';
 const arrow = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 const ext = '<svg class="arrow arrow--ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+// Email as HTML character references: displayed and clickable as usual, not readable by basic spam scrapers
+const obf = (s) => [...String(s)].map((c) => `&#${c.codePointAt(0)};`).join('');
+const MAIL = obf(settings.contact_email), MAILTO = obf('mailto:' + settings.contact_email);
 const pad = (n) => String(n).padStart(2, '0');
 const label = (text, idx = '', cls = '') => `<p class="label ${cls}">${idx ? `<span class="label__idx" dir="ltr">${idx}</span>` : ''}<span>${esc(text)}</span></p>`;
 const roll = (text) => `<span class="roll" data-text="${esc(text)}"><span>${esc(text)}</span></span>`;
@@ -68,11 +97,22 @@ const emit = (url, html, meta = {}) => pages.push({ url, html, ...meta });
 // ---------- JSON-LD ----------
 const person = (l) => ({
   '@type': 'Person', '@id': `${SITE}/#person`, name: 'Youssef El Ouardi',
+  // Name variants used elsewhere (old site: "ELOUARDI"; Arabic) so AI engines merge them into one entity
+  alternateName: ['Youssef Elouardi', 'Youssef ELOUARDI', 'يوسف الوردي'],
+  description: T[l].about.glance_summary,
   url: `${SITE}${u(l)}`, image: SITE + settings.portrait_home,
   jobTitle: settings.signature,
   worksFor: { '@type': 'Organization', '@id': `${SITE}/#abexen`, name: 'ABEXEN', url: settings.abexen_url },
+  homeLocation: { '@type': 'Country', name: 'Morocco' },
   knowsAbout: T.en.expertise_items.map((e) => e.title),
+  contactPoint: { '@type': 'ContactPoint', contactType: 'business', url: `${SITE}${u(l, 'contact')}`, availableLanguage: ['fr', 'en', 'ar'] },
   sameAs: Object.values(settings.socials).filter(Boolean),
+});
+// Published Work entries as schema.org data (Organization + Youssef's exact role, no claims beyond the page)
+const workLD = (w, l) => ({
+  '@type': 'Organization', name: w.name, ...(w.external_url ? { url: w.external_url } : {}),
+  ...(w.slug === 'abexen' ? { '@id': `${SITE}/#abexen`, founder: { '@id': `${SITE}/#person` } } : {}),
+  description: w[l]?.summary || '',
 });
 const breadcrumbLD = (items) => ({
   '@type': 'BreadcrumbList',
@@ -88,11 +128,11 @@ function header(l, section, switchTo) {
   return `<a class="skip" href="#main">${esc(t.nav.skip)}</a>
 <header class="site-header" data-header>
   <div class="wrap header-inner">
-    <a class="wordmark" href="${u(l)}" lang="en" dir="ltr">${esc(settings.header_label || settings.wordmark)}</a>
+    ${settings.header_label ? `<a class="wordmark" href="${u(l)}" lang="en" dir="ltr">${esc(settings.header_label)}</a>` : ''}
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open="${esc(t.nav.menu)}" data-close="${esc(t.nav.close)}"><span class="menu-toggle__label">${esc(t.nav.menu)}</span><span class="menu-toggle__icon" aria-hidden="true"></span></button>
     <div class="nav-panel" id="site-nav">
       <nav aria-label="${esc(t.nav.primary_label)}">
-        <ul class="nav-links">${item('home', '')}${item('about', 'about')}${item('work', 'work')}${item('insights', 'insights')}</ul>
+        <ul class="nav-links">${item('home', '')}${item('about', 'about')}${item('work', 'work')}${item('insights', 'insights')}${settings.credit?.name ? item('credits', 'credits') : ''}</ul>
       </nav>
       <div class="nav-tools">
         <ul class="lang-switch" aria-label="${esc(t.nav.lang_label)}">${langs}</ul>
@@ -114,7 +154,7 @@ function footer(l) {
     extLink(l, settings.abexen_url, 'ABEXEN', 'footer-link', 'data-event="outbound_abexen"'),
   ].filter(Boolean).map((x) => `<li>${x}</li>`).join('');
   const year = new Date().getFullYear();
-  const nav = [['home', ''], ['about', 'about'], ['work', 'work'], ['insights', 'insights'], ['contact', 'contact']]
+  const nav = [['home', ''], ['about', 'about'], ['work', 'work'], ['insights', 'insights'], ...(settings.credit?.name ? [['credits', 'credits']] : []), ['contact', 'contact']]
     .map(([k, p]) => `<li><a class="footer-link" href="${u(l, p)}">${roll(t.nav[k])}</a></li>`).join('');
   return `<footer class="site-footer">
   <div class="wrap">
@@ -122,7 +162,7 @@ function footer(l) {
       <div class="footer-brand">
         <p class="footer-signature" lang="en" dir="ltr">${esc(settings.signature)}</p>
         <p class="footer-positioning">${esc(t.footer.positioning)}</p>
-        <p><a class="footer-mail" href="mailto:${esc(settings.contact_email)}" dir="ltr">${esc(settings.contact_email)}${arrow}</a></p>
+        <p><a class="footer-mail" href="${MAILTO}" dir="ltr">${MAIL}${arrow}</a></p>
       </div>
       <div><h2 class="footer-title">${esc(t.footer.nav_title)}</h2><ul class="footer-list">${nav}</ul></div>
       <div><h2 class="footer-title">${esc(t.footer.elsewhere_title)}</h2><ul class="footer-list">${social}</ul></div>
@@ -130,13 +170,27 @@ function footer(l) {
     <p class="footer-giant" aria-hidden="true" lang="en" dir="ltr"><span>YOUSSEF</span><span>EL OUARDI</span></p>
     <div class="footer-bottom">
       <p>© <span data-year>${year}</span> Youssef El Ouardi. ${esc(t.footer.rights)}</p>
-      <p class="footer-legal"><a class="footer-link" href="${u(l, 'privacy')}">${esc(t.footer.privacy)}</a><a class="footer-link" href="${u(l, 'privacy')}#legal">${esc(t.footer.legal)}</a><a class="footer-link back-top" href="#main">${esc(t.common.back_top)} <span aria-hidden="true">↑</span></a></p>
+      <p class="footer-legal"><a class="footer-link" href="${u(l, 'privacy')}">${esc(t.footer.privacy)}</a><a class="footer-link" href="${u(l, 'privacy')}#legal">${esc(t.footer.legal)}</a>${settings.credit?.name ? `<span class="footer-credit">${esc(t.footer.credit || '')} <a class="footer-link" href="${u(l, 'credits')}">${esc(settings.credit.name)}</a></span>` : ''}<a class="footer-link back-top" href="#main">${esc(t.common.back_top)} <span aria-hidden="true">↑</span></a></p>
     </div>
   </div>
 </footer>`;
 }
 
-function layout({ l, url, title, description, alternates = {}, switchTo, jsonld = [], body, section = '', ogType = 'website', ogImage = settings.portrait_home, noindex = false, bodyClass = '' }) {
+// Social sharing image (1200×630, generated once from the portrait) + inline-script hash for the CSP
+const OG_DEFAULT = '/assets/og/youssef-el-ouardi-share.jpg';
+const OG_ALT = { fr: 'Youssef El Ouardi, entrepreneur et fondateur d’ABEXEN', en: 'Youssef El Ouardi, entrepreneur and founder of ABEXEN', ar: 'يوسف الوردي، رائد أعمال ومؤسس ABEXEN' };
+const JS_FLAG = "document.documentElement.classList.add('js')";
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_FLAG).digest('base64')}' https://www.googletagmanager.com`,
+  "style-src 'self'",
+  "font-src 'self'",
+  "img-src 'self' data: https:",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "frame-src 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", 'upgrade-insecure-requests',
+].join('; ');
+
+function layout({ l, url, title, description, alternates = {}, switchTo, jsonld = [], body, section = '', ogType = 'website', ogImage = OG_DEFAULT, noindex = false, bodyClass = '' }) {
   const t = T[l];
   const alt = Object.keys(alternates).length > 1
     ? Object.entries(alternates).map(([k, p]) => `<link rel="alternate" hreflang="${k}" href="${SITE + p}">`).join('\n  ') +
@@ -144,7 +198,6 @@ function layout({ l, url, title, description, alternates = {}, switchTo, jsonld 
     : '';
   const sw = { ...Object.fromEntries(LOCALES.map((k) => [k, u(k)])), ...alternates, ...(switchTo || {}) };
   const ld = jsonld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld }).replace(/</g, '\\u003c')}</script>` : '';
-  const fonts = 'family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1' + (l === 'ar' ? '&family=Noto+Sans+Arabic:wght@300..800' : '');
   return `<!doctype html>
 <html lang="${t.meta.lang}" dir="${t.meta.dir}">
 <head>
@@ -153,7 +206,7 @@ function layout({ l, url, title, description, alternates = {}, switchTo, jsonld 
   <title>${esc(plain(title))}</title>
   <meta name="description" content="${esc(description)}">
   ${noindex || NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : ''}
-  <link rel="canonical" href="${SITE + url}">
+  ${noindex ? '' : `<link rel="canonical" href="${SITE + url}">`}
   ${alt}
   <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="Youssef El Ouardi">
@@ -161,15 +214,23 @@ function layout({ l, url, title, description, alternates = {}, switchTo, jsonld 
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE + url}">
   <meta property="og:image" content="${SITE + ogImage}">
+  ${ogImage === OG_DEFAULT ? `<meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(OG_ALT[l])}">` : ''}
   <meta property="og:locale" content="${t.meta.og_locale}">
+  ${LOCALES.filter((k) => k !== l && alternates[k]).map((k) => `<meta property="og:locale:alternate" content="${T[k].meta.og_locale}">`).join('\n  ')}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(plain(title))}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${SITE + ogImage}">
   <meta name="theme-color" content="#101010">
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fonts}&display=swap">
-  <link rel="stylesheet" href="/assets/css/site.css?v=${V.css}">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/${l === 'ar' ? 'noto-sans-arabic-normal-arabic' : 'inter-normal-latin'}.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.${V.css}.css">
+  <script>${JS_FLAG}</script>
   ${ld}
 </head>
 <body class="${bodyClass}">
@@ -182,7 +243,7 @@ ${settings.analytics?.ga4_id ? `<div class="consent" role="dialog" aria-live="po
   <p>${esc(t.common.consent_text)} <a href="${u(l, 'privacy')}">${esc(t.footer.privacy)}</a></p>
   <div class="consent__actions"><button type="button" class="btn btn--ghost btn--sm" data-consent-choice="denied"><span>${esc(t.common.consent_refuse)}</span></button><button type="button" class="btn btn--primary btn--sm" data-consent-choice="granted"><span>${esc(t.common.consent_accept)}</span></button></div>
 </div>` : ''}
-<script src="/assets/js/site.js?v=${V.js}" defer></script>
+<script src="/assets/js/site.${V.js}.js" defer></script>
 </body>
 </html>
 `;
@@ -217,10 +278,16 @@ function finalCta(l) {
 
 const workFor = (l) => work.filter((w) => w[l]);
 const workTitle = (w, l) => w[l].title || w.name;
+const NAME = { fr: 'Youssef El Ouardi', en: 'Youssef El Ouardi', ar: 'يوسف الوردي' };
+// <title> ≤ ~70 characters: the " | name" suffix is dropped when it would make the title too long (audit T06)
+const seoTitle = (base, l) => (base.length + NAME[l].length + 3 > 70 ? base : `${base} | ${NAME[l]}`);
 
+const logoOf = (w) => (w.logo && !w.anonymized ? w.logo : '');
+const gridClass = (list) => 'work-grid' + (list.some(logoOf) ? ' work-grid--logos' : '');
 function workCard(w, l, i, level = 3) {
   const d = w[l], c = T[l].common;
   return `<article class="work-card" data-reveal>
+  ${logoOf(w) ? `<div class="work-card__logo">${picture(logoOf(w), `alt="${esc(w.name)}" loading="lazy" decoding="async"`, '160px')}</div>` : '<div class="work-card__logo work-card__logo--empty" aria-hidden="true"></div>'}
   <div class="work-card__head"><span class="work-card__idx" dir="ltr">${pad(i + 1)}</span><span class="work-card__sector">${esc(d.sector || '')}</span>${d.period ? `<span class="work-card__period">${esc(d.period)}</span>` : ''}</div>
   <h${level} class="work-card__title"><a class="stretched" href="${u(l, 'work/' + w.slug)}">${esc(workTitle(w, l))}</a></h${level}>
   ${d.role ? `<p class="work-card__role">${esc(d.role)}</p>` : ''}
@@ -246,7 +313,7 @@ function pubRow(p, l, i, level = 3) {
   const langAttr = foreign ? ` lang="${p.lang}" dir="${T[p.lang].meta.dir}"` : '';
   return `<li class="pub-row" data-type="${p.type}" data-reveal>
   <span class="pub-row__idx" dir="ltr">${pad(i + 1)}</span>
-  ${p.cover ? `<img class="pub-row__thumb" src="${esc(p.cover)}" alt="${esc(p.cover_alt || '')}" loading="lazy" decoding="async">` : ''}
+  ${p.cover ? picture(esc(p.cover), `class="pub-row__thumb" alt="${esc(p.cover_alt || '')}" loading="lazy" decoding="async"`, '132px') : ''}
   <div class="pub-row__main">
     <h${level} class="pub-row__title"${langAttr}><a class="stretched" href="${u(p.lang, p.path)}" hreflang="${p.lang}">${esc(p.title)}</a></h${level}>
     <p class="pub-row__sum"${langAttr}>${esc(p.summary || '')}</p>
@@ -309,7 +376,7 @@ for (const l of LOCALES) {
       </div>
     </div>
     <figure class="hero__portrait">
-      <div class="reveal-img"><img src="${settings.portrait_home}" width="1122" height="1402" alt="${esc(h.hero.portrait_alt)}" fetchpriority="high" decoding="async" data-parallax="0.08"></div>
+      <div class="reveal-img">${picture(settings.portrait_home, `width="1122" height="1402" alt="${esc(h.hero.portrait_alt)}" fetchpriority="high" decoding="async" data-parallax="0.08"`, '(max-width: 900px) calc(100vw - 32px), 520px')}</div>
     </figure>
     <h1 class="hero__name" id="hero-title"><span class="line"><span>${esc(h.hero.h1_line1)}</span></span><span class="line line--2"><span>${esc(h.hero.h1_line2)}</span></span></h1>
     <div class="hero__meta intro-4">
@@ -360,7 +427,7 @@ for (const l of LOCALES) {
 <section class="section" aria-labelledby="selected-title">
   <div class="wrap">
     ${sectionHead(l, { idx: '04', labelText: h.selected.kicker, title: h.selected.title, id: 'selected-title', text: h.selected.text, action: link(u(l, 'work') + '#selected-work', t.cta.work) })}
-    <div class="work-grid">${selected.map((w, i) => workCard(w, l, i)).join('') || `<p class="empty">${esc(t.work.empty_selected)}</p>`}</div>
+    <div class="${gridClass(selected)}">${selected.map((w, i) => workCard(w, l, i)).join('') || `<p class="empty">${esc(t.work.empty_selected)}</p>`}</div>
   </div>
 </section>
 
@@ -382,7 +449,7 @@ for (const l of LOCALES) {
 ${finalCta(l)}`;
     emit(u(l), layout({
       l, url: u(l), title: h.seo_title, description: h.seo_description, alternates: allLocales(''), section: 'home', bodyClass: 'page-home',
-      jsonld: [person(l), { '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE + '/', name: 'Youssef El Ouardi', inLanguage: ['fr', 'en', 'ar'], publisher: { '@id': `${SITE}/#person` } },
+      jsonld: [person(l), { '@type': 'WebSite', '@id': `${SITE}/#website`, url: SITE + '/', name: 'Youssef El Ouardi', inLanguage: ['fr', 'en', 'ar'], publisher: { '@id': `${SITE}/#person` }, ...(settings.credit?.name ? { creator: { '@type': 'Person', name: settings.credit.name, ...(settings.credit.url ? { url: settings.credit.url } : {}) } } : {}) },
         { '@type': 'Organization', '@id': `${SITE}/#abexen`, name: 'ABEXEN', url: settings.abexen_url, founder: { '@id': `${SITE}/#person` } }],
       body,
     }), { alternates: allLocales('') });
@@ -406,13 +473,34 @@ ${finalCta(l)}`;
         <h1 class="h1" id="about-title">${lines(a.title)}</h1>
         <p class="about-hero__sig intro-3" lang="en" dir="ltr">${esc(settings.signature)}</p>
       </div>
-      <figure class="about-hero__portrait"><div class="reveal-img"><img src="${settings.portrait_about}" width="1254" height="1254" alt="${esc(a.portrait_alt)}" fetchpriority="high" decoding="async" data-parallax="0.06"></div></figure>
+      <figure class="about-hero__portrait"><div class="reveal-img">${picture(settings.portrait_about, `width="1254" height="1254" alt="${esc(a.portrait_alt)}" fetchpriority="high" decoding="async" data-parallax="0.06"`, '(max-width: 860px) calc(100vw - 32px), 520px')}</div></figure>
     </div>
   </div>
 </section>
 
 <section class="section" aria-label="Bio">
-  <div class="wrap"><div class="bio-wrap"><p class="statement statement--bio" data-words>${esc(a.bio)}</p></div></div>
+  <div class="wrap"><div class="bio-wrap"><p class="statement statement--bio" data-words>${esc(a.bio)}</p></div>
+    ${(() => {
+      // "At a glance": short factual summary built only from data already on the site (useful for readers and AI engines)
+      const pub = workFor(l);
+      const names = (cat) => pub.filter((w) => w.category === cat).map((w) => `<a href="${u(l, 'work/' + w.slug)}">${esc(workTitle(w, l))}</a>`).join(', ');
+      const rows = [
+        [a.glance_role, esc(settings.signature)],
+        [a.glance_founder, `<a href="${u(l, 'work/abexen')}">ABEXEN</a>`],
+        [a.glance_location, esc(a.glance_location_value)],
+        [a.glance_expertise, T[l].expertise_items.map((e) => esc(e.title)).join(' · ')],
+        [a.glance_background, esc(a.glance_background_value)],
+        [a.glance_partnership, names('partnerships')],
+        [a.glance_experience, names('selected')],
+        [a.glance_contact, `<a href="${MAILTO}" dir="ltr">${MAIL}</a>`],
+      ].filter(([, v]) => v);
+      return `<aside class="glance" aria-labelledby="glance-title" data-reveal>
+      <h2 class="glance__title" id="glance-title">${esc(a.glance_title)}</h2>
+      <p class="glance__summary">${esc(a.glance_summary)}</p>
+      <dl class="glance__list">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    </aside>`;
+    })()}
+  </div>
 </section>
 
 <section class="section section--canvas" aria-labelledby="timeline-title">
@@ -452,7 +540,7 @@ ${finalCta(l)}`;
 </section>
 ${finalCta(l)}`;
     emit(u(l, 'about'), layout({
-      l, url: u(l, 'about'), title: a.seo_title, description: a.seo_description, alternates: allLocales('about'), section: 'about', ogImage: settings.portrait_about,
+      l, url: u(l, 'about'), title: a.seo_title, description: a.seo_description, alternates: allLocales('about'), section: 'about',
       jsonld: [{ '@type': 'ProfilePage', mainEntity: person(l), url: SITE + u(l, 'about') }, breadcrumbLD([crumbHome, [t.nav.about, u(l, 'about')]])],
       body,
     }), { alternates: allLocales('about') });
@@ -478,14 +566,17 @@ ${cats.map(([key, anchor, lab, empty], i) => {
   return `<section class="section ${i % 2 ? 'section--canvas' : ''} work-cat" id="${anchor}" data-cat="${key}" aria-labelledby="cat-${key}">
   <div class="wrap">
     ${sectionHead(l, { idx: pad(i + 1), labelText: plain(w.title), title: lab, id: 'cat-' + key })}
-    ${list.length ? `<div class="work-grid">${list.map((x, j) => workCard(x, l, j)).join('')}</div>` : `<div class="empty" data-reveal><p>${esc(empty)}</p>${key === 'partnerships' ? `<div class="mt">${btn(u(l, 'contact') + '?type=partnership', t.cta.partnership, 'dark')}</div>` : ''}</div>`}
+    ${list.length ? `<div class="${gridClass(list)}">${list.map((x, j) => workCard(x, l, j)).join('')}</div>` : `<div class="empty" data-reveal><p>${esc(empty)}</p>${key === 'partnerships' ? `<div class="mt">${btn(u(l, 'contact') + '?type=partnership', t.cta.partnership, 'dark')}</div>` : ''}</div>`}
   </div>
 </section>`;
 }).join('')}
 ${finalCta(l)}`;
     emit(u(l, 'work'), layout({
       l, url: u(l, 'work'), title: w.seo_title, description: w.seo_description, alternates: allLocales('work'), section: 'work',
-      jsonld: [breadcrumbLD([crumbHome, [t.nav.work, u(l, 'work')]])], body,
+      jsonld: [breadcrumbLD([crumbHome, [t.nav.work, u(l, 'work')]]), {
+        '@type': 'ItemList', name: plain(w.title),
+        itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + u(l, 'work/' + x.slug), name: workTitle(x, l) })),
+      }], body,
     }), { alternates: allLocales('work') });
 
     for (const item of items) {
@@ -497,14 +588,15 @@ ${finalCta(l)}`;
       const listBlock = (lab, arr) => arr && arr.length ? `<div class="detail-block" data-reveal><h2 class="h3">${esc(lab)}</h2><ol class="numbered">${arr.map((x, i) => `<li><span dir="ltr">${pad(i + 1)}</span>${esc(x)}</li>`).join('')}</ol></div>` : '';
       const crumbs = [crumbHome, [t.nav.work, u(l, 'work')], [title, u(l, p)]];
       const body = `
-${pageHead(l, { labelText: item.anonymized ? t.common.anonymized : t.work['cat_' + item.category], title, intro: d.summary, crumbs })}
+${pageHead(l, { labelText: item.anonymized ? t.common.anonymized : (d.kicker || t.work['cat_' + item.category]), title, intro: d.summary, crumbs })}
 <section class="section">
   <div class="wrap detail-grid">
     <div class="facts-wrap" data-reveal>
-      ${item.logo && !item.anonymized ? `<img class="detail-logo" src="${esc(item.logo)}" alt="${esc(item.name)}" loading="lazy">` : ''}
+      ${logoOf(item) ? `<div class="detail-logo">${picture(logoOf(item), `alt="${esc(item.name)}" decoding="async"`, '220px')}</div>` : ''}
       <dl class="facts">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     </div>
     <div class="detail-main">
+      ${d.description ? `<div class="detail-block" data-reveal><p class="detail-lead">${esc(d.description)}</p></div>` : ''}
       ${d.objective ? `<div class="detail-block" data-reveal><h2 class="h3">${esc(t.work.objective)}</h2><p class="detail-lead">${esc(d.objective)}</p></div>` : ''}
       ${listBlock(t.work.interventions, d.interventions)}
       ${listBlock(t.work.deliverables, d.deliverables)}
@@ -517,8 +609,14 @@ ${pageHead(l, { labelText: item.anonymized ? t.common.anonymized : t.work['cat_'
 </section>
 ${finalCta(l)}`;
       emit(u(l, p), layout({
-        l, url: u(l, p), title: `${title} | Youssef El Ouardi`, description: d.summary || t.work.seo_description, alternates: alts, section: 'work',
-        jsonld: [breadcrumbLD(crumbs)], body,
+        l, url: u(l, p), title: seoTitle(`${title} : ${(d.role || '').split(' · ')[0]}`.replace(/ : $/, ''), l),
+        description: d.summary || t.work.seo_description, alternates: alts, section: 'work',
+        jsonld: [breadcrumbLD(crumbs), {
+          '@type': 'WebPage', url: SITE + u(l, p), name: title, description: d.summary || '', inLanguage: l,
+          about: workLD(item, l),
+          author: { '@id': `${SITE}/#person` },
+          mentions: { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Youssef El Ouardi', roleName: d.role || undefined },
+        }], body,
       }), { alternates: alts });
     }
   }
@@ -571,7 +669,7 @@ ${pageHead(l, { labelText: c.kicker, title: c.title, intro: c.lead, crumbs: [cru
     <aside class="contact-aside">
       <div class="contact-direct">
         <p class="label"><span>${esc(c.direct)}</span></p>
-        <a class="contact-direct__mail" href="mailto:${esc(settings.contact_email)}" dir="ltr">${esc(settings.contact_email)}</a>
+        <a class="contact-direct__mail" href="${MAILTO}" dir="ltr">${MAIL}</a>
         ${settings.socials.linkedin ? `<p>${extLink(l, settings.socials.linkedin, 'LinkedIn', 'link')}</p>` : ''}
       </div>
       <div class="notice" id="privacy-notice">
@@ -582,9 +680,10 @@ ${pageHead(l, { labelText: c.kicker, title: c.title, intro: c.lead, crumbs: [cru
     </aside>
 
     <div class="form-wrap">
-      <form class="contact-form" action="/contact.php" method="post" novalidate data-contact-form
+      <form class="contact-form" ${ON_NETLIFY ? `name="contact" action="${u(l, 'contact')}" data-netlify="true" netlify-honeypot="website"` : 'action="/contact.php"'} method="post" novalidate data-contact-form
         data-msg-required="${esc(c.error_required)}" data-msg-email="${esc(c.error_email)}" data-msg-fields="${esc(c.error_fields)}"
         data-msg-generic="${esc(c.error_generic)}" data-msg-rate="${esc(c.error_rate)}" data-msg-sending="${esc(c.sending)}" data-msg-submit="${esc(c.submit)}">
+        ${ON_NETLIFY ? '<input type="hidden" name="form-name" value="contact">' : ''}
         <input type="hidden" name="lang" value="${l}">
         <input type="hidden" name="ts" value="" data-ts>
         <input type="hidden" name="source" value="" data-source>
@@ -618,7 +717,7 @@ ${pageHead(l, { labelText: c.kicker, title: c.title, intro: c.lead, crumbs: [cru
           </div>
           ${field('f-need-other', c.need_other, '<input id="f-need-other" name="need_other" type="text" maxlength="120">', { cls: 'field--other' })}
           ${field('f-message', c.message, '<textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="5000" aria-describedby="f-message-hint f-message-error"></textarea>', { required: true, hint: c.message_hint, cls: 'field--full' })}
-          ${field('f-budget', c.budget, `<select id="f-budget" name="budget">${opt(c.budgets, false)}</select>`)}
+          ${field('f-budget', c.budget, `<input id="f-budget" name="budget" type="text" inputmode="text" maxlength="80" placeholder="${esc(c.budget_placeholder || '')}">`)}
           ${field('f-deadline', c.deadline, `<select id="f-deadline" name="deadline">${opt(c.deadlines, false)}</select>`)}
         </div>
 
@@ -660,6 +759,33 @@ ${pageHead(l, { labelText: t.footer.privacy, title: p.title, intro: p.updated, c
       jsonld: [breadcrumbLD([crumbHome, [t.footer.privacy, u(l, 'privacy')]])], body,
     }), { alternates: allLocales('privacy') });
   }
+
+  // CREDITS (site design & development)
+  if (settings.credit?.name && t.credits) {
+    const c = t.credits, cr = settings.credit;
+    const crumbs = [crumbHome, [t.nav.credits, u(l, 'credits')]];
+    const rows = [
+      [c.name_label, cr.url ? `<a href="${esc(cr.url)}" target="_blank" rel="noopener">${esc(cr.name)}</a>` : esc(cr.name)],
+      [c.role_label, esc(c.role_value)],
+      [c.scope_label, (c.scope || []).map(esc).join(' · ')],
+    ].filter(([, v]) => v);
+    const body = `
+${pageHead(l, { labelText: t.nav.credits, title: c.title, intro: c.intro, crumbs })}
+<section class="section section--tight">
+  <div class="wrap narrow">
+    <aside class="glance" aria-labelledby="credit-title" data-reveal>
+      <h2 class="glance__title" id="credit-title">${esc(cr.name)}</h2>
+      <p class="glance__summary">${esc(c.summary)}</p>
+      <dl class="glance__list">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    </aside>
+    ${cr.url ? `<p class="mt-lg">${btn(cr.url, c.cta, 'primary', 'target="_blank" rel="noopener"')}</p>` : ''}
+  </div>
+</section>`;
+    emit(u(l, 'credits'), layout({
+      l, url: u(l, 'credits'), title: c.seo_title, description: c.seo_description, alternates: allLocales('credits'), section: 'credits',
+      jsonld: [{ '@type': 'WebPage', url: SITE + u(l, 'credits'), name: c.title, about: { '@type': 'Person', name: cr.name, ...(cr.url ? { url: cr.url } : {}) } }, breadcrumbLD(crumbs)], body,
+    }), { alternates: allLocales('credits') });
+  }
 }
 
 // ---------- publication detail pages (only in their own language) ----------
@@ -686,7 +812,7 @@ for (const a of articles) {
       </div>
     </div>
   </header>
-  ${a.cover ? `<figure class="wrap article-cover"><img src="${esc(a.cover)}" alt="${esc(a.cover_alt || '')}"></figure>` : ''}
+  ${a.cover ? `<figure class="wrap article-cover">${picture(esc(a.cover), `alt="${esc(a.cover_alt || '')}" decoding="async"`, '(max-width: 1320px) calc(100vw - 32px), 1220px')}</figure>` : ''}
   <div class="wrap article-layout">
     <aside class="article-side">
       ${a.tags?.length ? `<p class="article-side__title">${esc(t.common.tags)}</p><ul class="tags">${a.tags.map((x) => `<li class="tag">${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -706,10 +832,10 @@ for (const a of articles) {
   </div></section>` : ''}
 </article>`;
   emit(u(l, p), layout({
-    l, url: u(l, p), title: a.seo_title || `${a.title} | Youssef El Ouardi`, description: a.description, alternates: { [l]: u(l, p) }, switchTo, section: 'insights', ogType: 'article', ogImage: a.cover || settings.portrait_home, bodyClass: 'page-article',
+    l, url: u(l, p), title: a.seo_title || seoTitle(a.title, l), description: a.description, alternates: { [l]: u(l, p) }, switchTo, section: 'insights', ogType: 'article', ogImage: a.cover || settings.portrait_home, bodyClass: 'page-article',
     jsonld: [{ '@type': 'BlogPosting', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated || a.date, inLanguage: l,
       author: { '@id': `${SITE}/#person`, '@type': 'Person', name: 'Youssef El Ouardi', url: SITE + u(l, 'about') }, publisher: { '@id': `${SITE}/#person` },
-      mainEntityOfPage: SITE + u(l, p), keywords: (a.tags || []).join(', '), ...(a.cover ? { image: SITE + a.cover } : {}) }, breadcrumbLD(crumbs)],
+      mainEntityOfPage: SITE + u(l, p), keywords: (a.tags || []).join(', '), image: SITE + (a.cover || OG_DEFAULT) }, breadcrumbLD(crumbs)],
     body,
   }), { alternates: { [l]: u(l, p) }, lastmod: a.updated || a.date });
 }
@@ -740,7 +866,7 @@ for (const [kind, list, dir] of [['report', reports, 'reports'], ['ebook', ebook
       ${r.pdf ? `<p class="mt">${btn(r.pdf, t.cta.download, 'primary', `download data-event="file_download" data-label="${esc(r.slug)}"`)}</p>` : ''}
     </div>
   </div></header>
-  ${r.cover ? `<figure class="wrap article-cover"><img src="${esc(r.cover)}" alt="${esc(r.cover_alt || '')}"></figure>` : ''}
+  ${r.cover ? `<figure class="wrap article-cover">${picture(esc(r.cover), `alt="${esc(r.cover_alt || '')}" decoding="async"`, '(max-width: 1320px) calc(100vw - 32px), 1220px')}</figure>` : ''}
   <div class="wrap article-layout"><aside class="article-side"></aside>
     <div class="prose article-body">${blocks}${r.body ? bodyHtml(r.body) : ''}
       ${r.sources?.length ? `<h2>${esc(t.common.sources)}</h2><ul>${r.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
@@ -755,7 +881,7 @@ for (const [kind, list, dir] of [['report', reports, 'reports'], ['ebook', ebook
   </div>
 </article>`;
     emit(u(l, p), layout({
-      l, url: u(l, p), title: r.seo_title || `${r.title} | Youssef El Ouardi`, description: r.seo_description || r.summary || r.abstract || '', alternates: { [l]: u(l, p) }, switchTo, section: 'insights', ogType: 'article',
+      l, url: u(l, p), title: r.seo_title || seoTitle(r.title, l), description: r.seo_description || r.summary || r.abstract || '', alternates: { [l]: u(l, p) }, switchTo, section: 'insights', ogType: 'article',
       jsonld: [{ '@type': kind === 'report' ? 'Report' : 'Book', name: r.title, datePublished: r.date, inLanguage: l, author: { '@id': `${SITE}/#person`, '@type': 'Person', name: 'Youssef El Ouardi' } }, breadcrumbLD(crumbs)],
       body,
     }), { alternates: { [l]: u(l, p) }, lastmod: r.date });
@@ -778,14 +904,25 @@ for (const [kind, list, dir] of [['report', reports, 'reports'], ['ebook', ebook
 
 // ---------- write ----------
 fs.mkdirSync(OUT, { recursive: true });
-for (const entry of fs.readdirSync(OUT)) fs.rmSync(path.join(OUT, entry), { recursive: true, force: true, maxRetries: 3 });
-const write = (rel, content) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, content); };
+for (const entry of fs.readdirSync(OUT)) {
+  // On Windows a file can be briefly locked (preview server, antivirus, a parallel build): skip it, it is overwritten below.
+  try { fs.rmSync(path.join(OUT, entry), { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); }
+  catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; }
+}
+const write = (rel, content) => {
+  const f = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  // HTML pages: any remaining plain-text email (e.g. privacy texts) is written as character references too
+  fs.writeFileSync(f, /\.html$/.test(rel) ? rebase(content).split(settings.contact_email).join(MAIL) : content);
+};
 for (const pg of pages) write(pg.url.endsWith('.html') ? pg.url : pg.url + 'index.html', pg.html);
 
 write('index.html', `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Youssef El Ouardi</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="${SITE}/fr/"><meta http-equiv="refresh" content="0; url=/fr/"></head><body><p><a href="/fr/">Youssef El Ouardi — Français</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></p></body></html>`);
 
 fs.cpSync(path.join(SRC, 'assets'), path.join(OUT, 'assets'), { recursive: true });
 fs.cpSync(path.join(SRC, 'static'), OUT, { recursive: true });
+fs.copyFileSync(path.join(SRC, 'assets/css/site.css'), path.join(OUT, `assets/css/site.${V.css}.css`));
+fs.copyFileSync(path.join(SRC, 'assets/js/site.js'), path.join(OUT, `assets/js/site.${V.js}.js`));
 
 // Automatic 301s when a slug is changed in the CMS (field "Anciens slugs")
 const autoRedirects = [
@@ -802,12 +939,23 @@ const htaccess = fs.readFileSync(path.join(SRC, 'htaccess.template'), 'utf8').re
 write('.htaccess', htaccess);
 write('_redirects.json', JSON.stringify(allRedirects, null, 2));   // used by the local preview server
 
+// Redirect pages for static hosts without server rules (GitHub Pages): /blog/x/ -> new URL
+for (const r of allRedirects) {
+  const rel = r.from.replace(/^\//, '').replace(/\/$/, '') + '/index.html';
+  if (fs.existsSync(path.join(OUT, rel))) continue;
+  write(rel, `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Redirection</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE + r.to}"><meta http-equiv="refresh" content="0; url=${r.to}"></head><body><p><a href="${r.to}">${esc(SITE + r.to)}</a></p></body></html>`);
+}
+write('.nojekyll', '');
+
 // Netlify equivalents of .htaccess (ignored by Apache/Hostinger, used if the site is deployed on Netlify)
+const netlifyHost = ON_NETLIFY && process.env.CONTEXT === 'production' && process.env.SITE_NAME ? `https://${process.env.SITE_NAME}.netlify.app` : '';
 write('_redirects', [
-  '/  /fr/  301',
-  ...allRedirects.map((r) => `${r.from}  ${r.to}  301`),
+  ...(netlifyHost ? [`${netlifyHost}/*  ${SITE}/:splat  301!`] : []),
+  // "!" = forced: the redirect pages generated above for GitHub Pages would otherwise be served with a 200
+  '/  /fr/  200!',
+  ...allRedirects.map((r) => `${r.from}  ${r.to}  301!`),
   '/_redirects.json  /404.html  404!',
-  '/contact.php  /404.html  404!',   // PHP is not executed on Netlify: the form shows its error state + direct email
+  '/contact.php  /404.html  404!',   // PHP is not executed on Netlify: the form uses Netlify Forms there
 ].join('\n') + '\n');
 write('_headers', `/*
   X-Content-Type-Options: nosniff
@@ -819,6 +967,12 @@ ${NOINDEX ? '  X-Robots-Tag: noindex, nofollow\n' : ''}/admin/*
   Cache-Control: no-store
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/favicon-48.png
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
 `);
 
 const indexable = pages.filter((p) => p.indexable !== false);
@@ -866,12 +1020,98 @@ Allow: /
 Sitemap: ${SITE}/sitemap.xml
 `);
 
+// llms.txt (https://llmstxt.org): plain-language map of the site for AI engines, generated from the content.
+{
+  const md = (s = '') => String(s).replace(/\s+/g, ' ').trim();
+  const pageLinks = (l) => {
+    const t = T[l];
+    return [
+      [t.nav.home, u(l), t.home.seo_description],
+      [t.nav.about, u(l, 'about'), t.about.seo_description],
+      [t.nav.work, u(l, 'work'), t.work.seo_description],
+      [t.nav.insights, u(l, 'insights'), t.insights.seo_description],
+      [t.nav.contact, u(l, 'contact'), t.contact.seo_description],
+    ].map(([n, p, d]) => `- [${plain(n)}](${SITE + p}): ${md(d)}`).join('\n');
+  };
+  const fr = T.fr;
+  const projects = workFor('fr').map((w) => `- [${workTitle(w, 'fr')}](${SITE + u('fr', 'work/' + w.slug)}): ${md(w.fr.role)}. ${md(w.fr.summary)}${w.external_url ? ` Site : ${w.external_url}` : ''}`).join('\n');
+  const pubList = pubs.map((p) => `- [${md(p.title)}](${SITE + u(p.lang, p.path)}) (${typeLabel('fr', p.type)}, ${p.lang.toUpperCase()}, ${String(p.date).slice(0, 10)}): ${md(p.summary)}`).join('\n');
+  write('llms.txt', `# Youssef El Ouardi
+
+> ${md(fr.about.glance_summary)}
+
+Site personnel officiel de Youssef El Ouardi (${settings.signature}), disponible en français, en anglais et en arabe. Ce site est distinct de celui de sa société ABEXEN (${settings.abexen_url}). Noms également utilisés : Youssef Elouardi, يوسف الوردي.
+
+Faits clés :
+- Rôle : ${settings.signature}
+- Fondateur d’ABEXEN (Growth Engineering & transformation digitale)
+- Basé au Maroc
+- Expertises : ${T.fr.expertise_items.map((e) => e.title).join(', ')}
+- Formation : ${fr.about.glance_background_value}
+
+## Pages principales (français)
+
+${pageLinks('fr')}
+
+## Projets & réalisations
+
+${projects}
+
+## Analyses & publications
+
+${pubList || '- Aucune publication pour le moment.'}
+
+## English
+
+${pageLinks('en')}
+
+## العربية
+
+${pageLinks('ar')}
+
+## Profils et contact
+
+${Object.entries(settings.socials).filter(([, v]) => v).map(([k, v]) => `- ${k[0].toUpperCase() + k.slice(1)} : ${v}`).join('\n')}
+- ABEXEN : ${settings.abexen_url}
+- Email : ${settings.contact_email}
+- Formulaire : ${SITE + u('fr', 'contact')}
+`);
+}
+
 const { buildCmsConfig } = await import('./cms-config.mjs');
+
+// Demo admin: copy the PUBLIC content as seed files (drafts and internal notes are left out on purpose:
+// the seed is readable by anyone who has the preview link).
+const ADMIN_DEMO = settings.admin_mode === 'demo';
+if (ADMIN_DEMO) {
+  const seed = [];
+  const add = (rel, data) => { write(`admin/seed/${rel}`, typeof data === 'string' ? data : JSON.stringify(data, null, 2)); seed.push(rel); };
+  for (const dir of ['articles', 'reports', 'ebooks']) {
+    const d = path.join(SRC, 'content', dir);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.json'))) {
+      const doc = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'));
+      if (doc.status === 'published') add(`src/content/${dir}/${f}`, doc);
+    }
+  }
+  const workPublic = readJSON('content/work.json');
+  workPublic.items = workPublic.items.filter((w) => w.publish_state === 'published').map(({ permission, ...w }) => w);
+  add('src/content/work.json', workPublic);
+  const { analytics, ...settingsPublic } = settings;
+  add('src/content/settings.json', { ...settingsPublic, analytics: { ga4_id: '', note: '' } });
+  for (const f of ['tools.json', 'redirects.json', 'i18n/fr.json', 'i18n/en.json', 'i18n/ar.json']) add(`src/content/${f}`, readJSON(`content/${f}`));
+  write('admin/seed/manifest.json', JSON.stringify({ files: seed }, null, 2));
+}
+
 write('admin/index.html', `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><title>Administration — Youssef El Ouardi</title>
-<link rel="cms-config-url" type="text/yaml" href="/admin/config.yml"></head>
-<body><script src="https://unpkg.com/decap-cms@3.17.2/dist/decap-cms.js"></script></body></html>`);
+<link rel="cms-config-url" type="text/yaml" href="/admin/config.yml">${ADMIN_DEMO ? '\n<link rel="cms-seed-url" href="/admin/seed/manifest.json">' : ''}</head>
+<body>
+<!-- Sveltia CMS (drop-in successor of Decap CMS): sign-in with a GitHub access token, no login server needed.
+     Version pinned + integrity hash: the browser refuses any modified copy of this file. -->
+<script src="https://unpkg.com/@sveltia/cms@0.265.0/dist/sveltia-cms.js" integrity="sha384-pAxZ5skYTSxZmzZ5V6CqOOcsZAfPLApew87SEqrTNYM1Ot5G/GjvGnSzJ6hUyp24" crossorigin="anonymous"></script>
+</body></html>`);
 write('admin/.htaccess', '<IfModule mod_headers.c>\nHeader set X-Robots-Tag "noindex, nofollow"\nHeader set Cache-Control "no-store"\n</IfModule>\n');
 write('admin/config.yml', '# Généré par build.mjs (cms-config.mjs). Le JSON est du YAML valide.\n' + JSON.stringify(buildCmsConfig({ T, settings }), null, 2));
 
